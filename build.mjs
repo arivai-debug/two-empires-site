@@ -1,4 +1,7 @@
-// Netlify build for twoempires.org (Decision 34).
+// Netlify build for twoempires.org (Decisions 34 and 39).
+// Decision 39 (5 Dec 2026): the journal lives on Substack. While JOURNAL_URL is set, no journal
+// pages are built here and the nav's Journal link goes to Substack. Set it to '' to build the
+// on-site journal from content/journal/ again.
 // Copies public/ to dist/ and adds the journal pages from content/journal/*.md
 // (written in Pages CMS). Plain Node, no packages. Run: node build.mjs
 import fs from 'node:fs';
@@ -10,6 +13,7 @@ const PUB = path.join(ROOT, 'public');
 const OUT = path.join(ROOT, 'dist');
 const POSTS = path.join(ROOT, 'content', 'journal');
 const TPL = path.join(ROOT, 'templates');
+const JOURNAL_URL = 'https://twoempires.substack.com/';
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 function fail(msg) { console.error('BUILD FAILED: ' + msg); process.exit(1); }
@@ -65,7 +69,7 @@ function htmlFiles(dir) {
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(PUB, OUT);
 
-const files = fs.existsSync(POSTS) ? fs.readdirSync(POSTS).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md') : [];
+const files = JOURNAL_URL ? [] : fs.existsSync(POSTS) ? fs.readdirSync(POSTS).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md') : [];
 const posts = [];
 for (const f of files) {
   const { data, body } = parse(path.join(POSTS, f));
@@ -101,10 +105,13 @@ if (posts.length) {
   const idx = fs.readFileSync(path.join(TPL, 'journal-index.html'), 'utf8')
     .replace(/(<!-- POSTS:START[\s\S]*?-->)[\s\S]*?(<!-- POSTS:END -->)/, (_, a, b) => `${a}\n${list}\n${b}`);
   fs.writeFileSync(path.join(OUT, 'journal', 'index.html'), idx);
-  // Journal link in the nav only once a post exists.
+}
+// Journal link in the nav: Substack if set, else the on-site journal once a post exists.
+const navHref = JOURNAL_URL || (posts.length ? '/journal/' : '');
+if (navHref) {
   for (const f of htmlFiles(OUT)) {
     const s = fs.readFileSync(f, 'utf8');
-    if (s.includes('<!-- NAV_JOURNAL -->')) fs.writeFileSync(f, s.replace('<!-- NAV_JOURNAL -->', '<a href="/journal/">Journal</a>'));
+    if (s.includes('<!-- NAV_JOURNAL -->')) fs.writeFileSync(f, s.replace('<!-- NAV_JOURNAL -->', `<a href="${navHref}">Journal</a>`));
   }
 }
-console.log(`built: ${posts.length} journal post(s) published`);
+console.log(JOURNAL_URL ? `built: journal links go to ${JOURNAL_URL}` : `built: ${posts.length} journal post(s) published`);

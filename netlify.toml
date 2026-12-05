@@ -2,6 +2,17 @@
   command = "node build.mjs"
   publish = "dist"
 
+# Decision 39: the journal moved to Substack.
+[[redirects]]
+  from = "/journal"
+  to = "https://twoempires.substack.com/"
+  status = 302
+
+[[redirects]]
+  from = "/journal/*"
+  to = "https://twoempires.substack.com/"
+  status = 302
+
 [[headers]]
   for = "/*"
   [headers.values]

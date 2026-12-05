@@ -62,6 +62,17 @@ From `handover/<piece>/`:
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run the link check: every internal link resolves, no `{{` left in the page.
 
+## Substack (Decision 39, 5 Dec 2026)
+
+The journal and the email list moved to Substack: https://twoempires.substack.com/
+
+- `build.mjs` has `JOURNAL_URL` set. While it is set, no journal pages are built, and the
+  `<!-- NAV_JOURNAL -->` marker becomes a Journal link to Substack on every page.
+- `netlify.toml` redirects `/journal` and `/journal/*` to the Substack.
+- The Subscribe page links to the Substack sign-up. There is no Kit form.
+- `.pages.yml`, `content/journal/` and the two journal templates are kept but unused.
+  The section below describes the on-site journal as it was, in case of a return.
+
 ## Journal (Decision 34)
 
 Andika writes posts in Pages CMS (app.pagescms.org, signed in with GitHub). Each save is a
