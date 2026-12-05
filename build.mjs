@@ -83,6 +83,24 @@ function plain(t) {
   return t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*/g, '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+// Paragraphs, plus quotes: a block whose lines all start with ">" becomes a <blockquote>, one <p> per
+// line; a last line that starts with "— " becomes the attribution (<footer>).
+function blocks(s, cls) {
+  const chunks = s.lines.join('\n').split(/\n\s*\n/).map(c => c.split('\n').map(l => l.trim()).filter(Boolean)).filter(c => c.length);
+  // A block whose first line starts with Arabic letters is shown as Arabic (right to left, Arabic font),
+  // one line per line as typed; a last line that starts with "— " becomes its source line.
+  const AR = /^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  return chunks.map(c => {
+    if (AR.test(c[0])) {
+      const src = c.length > 1 && c.at(-1).startsWith('—') ? c.pop() : null;
+      return `<p class="arabic" lang="ar" dir="rtl">${c.map(inline).join('<br>\n')}</p>` + (src ? `\n<p class="attribution">${inline(src)}</p>` : '');
+    }
+    if (!c.every(l => l.startsWith('>'))) return `<p class="${cls}">${inline(c.join(' '))}</p>`;
+    const ls = c.map(l => l.replace(/^>\s?/, ''));
+    const attr = ls.length > 1 && ls.at(-1).startsWith('—') ? ls.pop() : null;
+    return '<blockquote>' + ls.map(l => `<p>${inline(l)}</p>`).join('') + (attr ? `<footer>${inline(attr)}</footer>` : '') + '</blockquote>';
+  });
+}
 function buildHome() {
   const src = path.join(ROOT, 'content', 'homepage.md');
   const raw = fs.readFileSync(src, 'utf8').replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '');
@@ -111,7 +129,7 @@ function buildHome() {
     LEDE: [`<p class="lede">${inline(lede[0])}</p>`, ...lede.slice(1).map(p => `<p>${inline(p)}</p>`)].join('\n'),
     HOW_IT_WORKS: [...h2(how), ...paras(how).map(p => `<p>${inline(p)}</p>`)].join('\n'),
     EPISODES_HEADING: inline(shown(eps.heading)),
-    EPISODES_NOTE: paras(eps).map(p => `<p class="empty">${inline(p)}</p>\n`).join(''),
+    EPISODES_NOTE: blocks(eps, 'empty').map(b => b + '\n').join(''),
     FOLLOW: [...h2(follow, ' id="signup"'), ...paras(follow).map(p => `<p>${inline(p)}</p>`)].join('\n'),
     UNDER_SIGNUP: paras(under).map(p => `<p>${inline(p)}</p>\n`).join(''),
     LAST_LINE: paras(last).map(p => `<p class="links">${inline(p)}</p>`).join('\n'),

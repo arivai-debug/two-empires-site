@@ -31,12 +31,19 @@ Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet ﷺ
 
 ## Episodes
 
-Season one begins with *Surah al-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *al-Rum*. Verses 2-5 provide the only reference in the Quran to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
+**Season one** begins with *Surah al-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *al-Rum*. Verses 2-5 provide the only reference in the Quran to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
 
-(2) The Romans have been defeated
-(3) in a land nearby. Yet after being defeated they will prevail
-(4) within a few years - unto God belongs the affair, before and after, and on that day the believers shall rejoice
-(5) in God's help. He helps whomsoever He will, and He is the Mighty, the Merciful.
+غُلِبَتِ ٱلرُّومُ
+فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ
+فِى بِضْعِ سِنِينَ ۗ لِلَّهِ ٱلْأَمْرُ مِن قَبْلُ وَمِنۢ بَعْدُ ۚ وَيَوْمَئِذٍ يَفْرَحُ ٱلْمُؤْمِنُونَ
+بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ
+— Surah ar-Rum, verses 2 to 5, Arabic text from [Quran.com](https://quran.com/30/2-5)
+
+> (2) The Romans have been defeated
+> (3) in a land nearby. Yet after being defeated they will prevail
+> (4) within a few years - unto God belongs the affair, before and after, and on that day the believers shall rejoice
+> (5) in God's help. He helps whomsoever He will, and He is the Mighty, the Merciful.
+> — *The Study Quran*, Seyyed Hossein Nasr
 
 According to the majority of commentators, these verses were revealed in response to the disbelievers heckling the Muslims after the Persian had defeated the Byzantine in Syria. 
 

@@ -64,3 +64,4 @@ header{align-items:center}
 /* Homepage sketch (5 Dec 2026): a shallow drawing under the introduction; decorative, so alt is empty */
 .sketch{display:block;width:100%;height:auto;margin:1.5rem 0 .25rem}
 @media (max-width:30rem){.sketch{height:7.5rem;object-fit:cover;object-position:53% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+blockquote footer{border:0;padding:0;margin-top:.5rem;font-size:.9rem;color:var(--muted)}
