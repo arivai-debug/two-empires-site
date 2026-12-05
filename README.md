@@ -57,6 +57,8 @@ From `handover/<piece>/`:
 
 3. Add the piece to the `LATEST` and `EPISODES` markers in `public/index.html`
    (and the season page once it exists).
+   With the first episode, remove the "Season one begins..." paragraph under Episodes
+   (`<p class="empty">`).
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run the link check: every internal link resolves, no `{{` left in the page.
 
