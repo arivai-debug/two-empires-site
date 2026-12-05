@@ -27,15 +27,30 @@ This note does not appear on the site.
 
 # Between Two Empires
 
-Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet ﷺ, set between two empires, Byzantium, heir of the east Roman empire (in what is now the Balkans, Greece and Turkey) and Sassanids/ Persia.
+Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet ﷺ, set between two empires, Byzantium, heir of the east Roman empire (in what is now the Balkans, Greece and Turkey) and the Sassanids/ Persia.
 
 ## Episodes
 
-Season one begins with Surah al-Rum. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *al-Rum*. Verses 2-5 provide the only reference in the Quran to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula. According to the majority of commentators, these verses were revealed in response to the disbelievers heckling the Muslims after the Persian had defeated the Byzantine in Syria. The Prophet and his Companions heard of this defeat while in Makkah and were saddened, as the Sassanids were Magians and the Romans were followers of an Abrahamic religion. Despite the defeats they had suffered, the Quran predicted that the Byzantines would prevail *within a few years*.
+Season one begins with *Surah al-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *al-Rum*. Verses 2-5 provide the only reference in the Quran to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
+
+(2) The Romans have been defeated
+(3) in a land nearby. Yet after being defeated they will prevail
+(4) within a few years - unto God belongs the affair, before and after, and on that day the believers shall rejoice
+(5) in God's help. He helps whomsoever He will, and He is the Mighty, the Merciful.
+
+According to the majority of commentators, these verses were revealed in response to the disbelievers heckling the Muslims after the Persian had defeated the Byzantine in Syria. 
+
+Persian ruler sent an army under the command of General Shahrbaraz to Byzantium. These forces conquered parts of Syria, taking Damascus in 613 and Jerusalem in 614, during which time another Sassanid army under General Shahin had conquered Egypt and laid siege to Constantinople.
+
+For many people the complete defeat of the Byzantine Empire seemed *imminent*.
+
+The Prophet and his Companions heard of this defeat while in Makkah and were saddened, as the Sassanids were Magians and the Romans were followers of an Abrahamic religion. Despite the defeats they had suffered, the Quran predicted that the Byzantines would prevail *within a few years*.
+
+In 622 the tide began to turn when Byzantine's emperor Heraclius defeated the Persians at Issus. This was the first in a series of victories that culminated in the Battle of Nineveh in 627.
 
 ## Follow the series
 
-A short email goes out with each new essay. You can sign up on the [Subscribe](/subscribe/) page. Podcast links will follow.
+You can sign up on the [Subscribe](/subscribe/) page. Podcast links will follow.
 
 There is also a [YouTube channel](https://www.youtube.com/channel/UCn9A_HteMuOgpFF05knNBqQ).
 
