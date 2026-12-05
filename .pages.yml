@@ -1,6 +1,5 @@
 # Pages CMS config (https://pagescms.org/docs/configuration/). Decision 34.
 # Sign in at app.pagescms.org with GitHub and open this repository.
-media: false
 content:
   - name: journal
     label: Journal
