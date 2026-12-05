@@ -17,6 +17,7 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 | `public/corrections/index.html` | Corrections page (no entries yet) |
 | `public/404.html` | Not found |
 | `public/feed.xml` | Podcast feed, hand-built here (decided 5 Dec 2026). Channel only, no items |
+| `public/img/`, `public/favicon.ico` | Artwork (5 Dec 2026): `podcast-cover.jpg` (3000×3000, named in `feed.xml`), `share.jpg` (1200×630, the `og:image` on every page), tab icons. Sources and other sizes are in `../artwork/` |
 | `templates/piece.html` | Piece page template for stage 10. Not served |
 | `templates/season.html` | Season page template. Not served |
 | `templates/journal-index.html` | Journal index, filled by `build.mjs`. Built only once a post is published. Intro wording is a placeholder for Andika |
