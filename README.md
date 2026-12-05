@@ -74,7 +74,11 @@ commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
 
 ## Not done yet
 
-- Netlify site not created. Not deployed.
 - Kit account not opened: the Subscribe page has an empty form slot.
-- Podcast feed has no cover art, owner email or category. Needs Andika.
+- Podcast feed: owner email (it will be hello@twoempires.org) and category are not set.
 - Where the audio files are hosted is not decided.
+
+## Notes moved from page comments
+
+- The About page text and the homepage lede come from `handover/site/about.md`. Do not edit the wording on the pages.
+- The Subscribe page wording and the Journal index intro (`templates/journal-index.html`) are placeholders. The author has yet to approve them.
