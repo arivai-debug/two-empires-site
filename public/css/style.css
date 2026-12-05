@@ -57,3 +57,7 @@ footer a{color:var(--muted)}
 @media (max-width:30rem){.journal-card{padding:1rem 1.1rem}.journal-post h1{font-size:2rem}}
 /* Page banners (5 Dec 2026): decorative, so alt is empty */
 .banner{display:block;width:100%;height:auto;margin:0 0 1.75rem;border-bottom:1px solid var(--rule)}
+/* Logo in the header (5 Dec 2026): decorative, the site name beside it is the link text */
+header{align-items:center}
+.brand{display:inline-flex;align-items:center;gap:.55rem}
+.brand img{height:2.25rem;width:auto;display:block}
