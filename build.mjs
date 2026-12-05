@@ -40,6 +40,21 @@ function copyDir(src, dst) {
   }
 }
 
+// Preview for the journal index: the start of the post's own text, cut at a word.
+// Nothing is rewritten. Short posts show in full.
+function excerpt(html, maxWords = 45) {
+  const text = html
+    .replace(/<\/(p|div|li|h[1-6]|blockquote)>|<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+  const words = text.split(' ');
+  return words.length <= maxWords ? text : words.slice(0, maxWords).join(' ').replace(/[,;:\s]+$/, '') + '…';
+}
+
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
     const p = path.join(dir, e.name);
@@ -77,7 +92,12 @@ if (posts.length) {
     fs.mkdirSync(path.join(OUT, 'journal', p.slug), { recursive: true });
     fs.writeFileSync(path.join(OUT, 'journal', p.slug, 'index.html'), html);
   }
-  const list = posts.map(p => `<li><a href="/journal/${p.slug}/">${esc(p.title)}</a> <span class="meta">${p.date}</span></li>`).join('\n');
+  const list = posts.map(p => `<li class="journal-card">
+<p class="meta"><time datetime="${p.iso}">${p.date}</time></p>
+<h2><a href="/journal/${p.slug}/">${esc(p.title)}</a></h2>
+<p class="excerpt">${esc(excerpt(p.body))}</p>
+<p class="more"><a href="/journal/${p.slug}/" aria-label="Read ${esc(p.title)}">Read more</a></p>
+</li>`).join('\n');
   const idx = fs.readFileSync(path.join(TPL, 'journal-index.html'), 'utf8')
     .replace(/(<!-- POSTS:START[\s\S]*?-->)[\s\S]*?(<!-- POSTS:END -->)/, (_, a, b) => `${a}\n${list}\n${b}`);
   fs.writeFileSync(path.join(OUT, 'journal', 'index.html'), idx);
