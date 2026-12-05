@@ -1,14 +1,15 @@
 # Site
 
-The twoempires.org site. Plain static files. No build tool, no framework,
-nothing from IMATX. Node and Python are not installed on this machine, so
+The twoempires.org site. Plain static files. No build tool, no framework.
+Node and Python are not installed on this machine, so
 none is used.
 
 | Path | What it is |
 |---|---|
 | `public/` | What Netlify serves |
 | `public/index.html` | Home page and episode list (empty) |
-| `public/about/index.html` | About page (draft text, Andika to replace) |
+| `public/about/index.html` | About page (final text from `handover/site/about.md`) |
+| `public/corrections/index.html` | Corrections page (stub, no entries) |
 | `public/feed.xml` | Podcast feed, channel only, no items |
 | `templates/piece.html` | Piece page template for Stage 10. Not served |
 | `netlify.toml` | Publish folder `public`, headers |

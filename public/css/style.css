@@ -18,5 +18,7 @@ h2{font-size:1.35rem;margin:2.25rem 0 .75rem}
 .arabic{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.75rem;line-height:2.1;direction:rtl;text-align:right;margin:0 0 .75rem}
 .attribution{font-size:.9rem;color:var(--muted)}
 .review{background:#fff;border:1px solid var(--rule);padding:.75rem 1rem;margin:2rem 0}
+blockquote{border-left:3px solid var(--accent);margin:1.5rem 0;padding:.25rem 0 .25rem 1rem;color:var(--muted)}
+blockquote p{margin:0}
 .closing{font-style:italic;margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:1rem}
 footer{border-top:1px solid var(--rule);padding-top:1rem;padding-bottom:2rem;color:var(--muted);font-size:.9rem}
