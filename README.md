@@ -2,7 +2,7 @@
 
 The twoempires.org site. Plain static files, no framework. One small build step
 (`build.mjs`, plain Node, no packages) runs on Netlify, not on this machine: it copies
-`public/` to `dist/` and adds the journal pages (Decision 34). Node is not installed here.
+`public/` to `dist/`, builds the homepage from `content/homepage.md`, and adds the journal pages (Decision 34). Node is not installed here.
 Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 
 | Path | What it is |
@@ -11,7 +11,8 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 | `build.mjs` | Netlify build: `public/` plus journal posts into `dist/`. Fails, and keeps the old deploy live, if a post has no title, no date or an empty body |
 | `.pages.yml` | Pages CMS config: the Journal editor at app.pagescms.org |
 | `content/journal/*.md` | Journal posts, written in Pages CMS. `draft: true` means saved, not published |
-| `public/index.html` | Home: lede, stance line, latest piece, sign-up link, episode list |
+| `content/homepage.md` | Homepage words, in Markdown. Andika edits this file by hand. The note at its top says what can change |
+| `templates/home.html` | Homepage layout (head, nav, badge, wadi sketch, LATEST and EPISODES markers, footer). `build.mjs` fills it from `content/homepage.md` into `dist/index.html`. There is no `public/index.html` |
 | `public/about/index.html` | About page (final text from `handover/site/about.md`) |
 | `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for Andika to approve |
 | `public/corrections/index.html` | Corrections page (no entries yet) |
@@ -55,10 +56,10 @@ From `handover/<piece>/`:
 | `CORRECTION_NOTICE`, `CORRECTION_STATUS` | `CORRECTION.md`, only if it exists. Otherwise delete those two paragraphs |
 | `PREV_*`, `NEXT_*` | The season's other published pages. Delete a side with no page |
 
-3. Add the piece to the `LATEST` and `EPISODES` markers in `public/index.html`
+3. Add the piece to the `LATEST` and `EPISODES` markers in `templates/home.html`
    (and the season page once it exists).
-   With the first episode, remove the "Season one begins..." paragraph under Episodes
-   (`<p class="empty">`).
+   With the first episode, delete the "Season one begins..." text under `## Episodes`
+   in `content/homepage.md` (keep the heading).
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run the link check: every internal link resolves, no `{{` left in the page.
 
@@ -92,4 +93,5 @@ commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
 ## Notes moved from page comments
 
 - The About page text and the homepage lede come from `handover/site/about.md`. Do not edit the wording on the pages.
+- Homepage wording lives in `content/homepage.md` (5 Dec 2026) and is Andika's. Claude Code changes it only when Andika asks.
 - The Subscribe page wording and the Journal index intro (`templates/journal-index.html`) are placeholders. The author has yet to approve them.
