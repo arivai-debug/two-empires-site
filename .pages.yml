@@ -1,0 +1,39 @@
+# Pages CMS config (https://pagescms.org/docs/configuration/). Decision 34.
+# Sign in at app.pagescms.org with GitHub and open this repository.
+media: false
+content:
+  - name: journal
+    label: Journal
+    type: collection
+    path: content/journal
+    filename: '{primary}.md'
+    exclude: [README.md]
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Draft (not on the site yet)
+        type: boolean
+        default: true
+        description: Untick when the post is ready. A ticked post is saved but not published.
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          format: html
+          media: false

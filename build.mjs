@@ -1,0 +1,90 @@
+// Netlify build for twoempires.org (Decision 34).
+// Copies public/ to dist/ and adds the journal pages from content/journal/*.md
+// (written in Pages CMS). Plain Node, no packages. Run: node build.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PUB = path.join(ROOT, 'public');
+const OUT = path.join(ROOT, 'dist');
+const POSTS = path.join(ROOT, 'content', 'journal');
+const TPL = path.join(ROOT, 'templates');
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function fail(msg) { console.error('BUILD FAILED: ' + msg); process.exit(1); }
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Minimal front matter: one "key: value" per line, as Pages CMS writes it.
+function parse(file) {
+  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) fail(`${path.basename(file)} has no front matter`);
+  const data = {};
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!kv) continue;
+    let v = kv[2].trim();
+    if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, "'");
+    else if (/^".*"$/.test(v)) v = JSON.parse(v);
+    data[kv[1]] = v;
+  }
+  return { data, body: m[2].trim() };
+}
+
+function copyDir(src, dst) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, e.name), d = path.join(dst, e.name);
+    e.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d);
+  }
+}
+
+function htmlFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? htmlFiles(p) : (p.endsWith('.html') ? [p] : []);
+  });
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+copyDir(PUB, OUT);
+
+const files = fs.existsSync(POSTS) ? fs.readdirSync(POSTS).filter(f => f.endsWith('.md') && f.toLowerCase() !== 'readme.md') : [];
+const posts = [];
+for (const f of files) {
+  const { data, body } = parse(path.join(POSTS, f));
+  if (String(data.draft).toLowerCase() === 'true') { console.log(`draft, skipped: ${f}`); continue; }
+  const slug = f.replace(/\.md$/, '');
+  if (!/^[a-z0-9-]+$/.test(slug)) fail(`${f}: file name must be lowercase letters, numbers and hyphens`);
+  if (!data.title) fail(`${f}: no title`);
+  const d = (data.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!d) fail(`${f}: date must look like 2026-12-05`);
+  if (!body) fail(`${f}: empty post`);
+  posts.push({ slug, title: data.title, iso: `${d[1]}-${d[2]}-${d[3]}`, date: `${+d[3]} ${MONTHS[+d[2] - 1]} ${d[1]}`, body });
+}
+posts.sort((a, b) => b.iso.localeCompare(a.iso) || a.title.localeCompare(b.title));
+
+if (posts.length) {
+  const postTpl = fs.readFileSync(path.join(TPL, 'journal-post.html'), 'utf8');
+  for (const p of posts) {
+    const html = postTpl
+      .replaceAll('{{TITLE}}', esc(p.title))
+      .replaceAll('{{PUBLISH_DATE_ISO}}', p.iso)
+      .replaceAll('{{PUBLISH_DATE}}', p.date)
+      .replace('{{BODY_HTML}}', () => p.body);
+    if (html.includes('{{')) fail(`${p.slug}: unfilled {{ slot`);
+    fs.mkdirSync(path.join(OUT, 'journal', p.slug), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'journal', p.slug, 'index.html'), html);
+  }
+  const list = posts.map(p => `<li><a href="/journal/${p.slug}/">${esc(p.title)}</a> <span class="meta">${p.date}</span></li>`).join('\n');
+  const idx = fs.readFileSync(path.join(TPL, 'journal-index.html'), 'utf8')
+    .replace(/(<!-- POSTS:START[\s\S]*?-->)[\s\S]*?(<!-- POSTS:END -->)/, (_, a, b) => `${a}\n${list}\n${b}`);
+  fs.writeFileSync(path.join(OUT, 'journal', 'index.html'), idx);
+  // Journal link in the nav only once a post exists.
+  for (const f of htmlFiles(OUT)) {
+    const s = fs.readFileSync(f, 'utf8');
+    if (s.includes('<!-- NAV_JOURNAL -->')) fs.writeFileSync(f, s.replace('<!-- NAV_JOURNAL -->', '<a href="/journal/">Journal</a>'));
+  }
+}
+console.log(`built: ${posts.length} journal post(s) published`);

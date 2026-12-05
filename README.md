@@ -1,12 +1,16 @@
 # Site
 
-The twoempires.org site. Plain static files. No build tool, no framework.
-Node and Python are not installed on this machine, so none is used.
+The twoempires.org site. Plain static files, no framework. One small build step
+(`build.mjs`, plain Node, no packages) runs on Netlify, not on this machine: it copies
+`public/` to `dist/` and adds the journal pages (Decision 34). Node is not installed here.
 Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 
 | Path | What it is |
 |---|---|
-| `public/` | What Netlify serves |
+| `public/` | The hand-built pages. Copied as they are into `dist/`, which Netlify serves |
+| `build.mjs` | Netlify build: `public/` plus journal posts into `dist/`. Fails, and keeps the old deploy live, if a post has no title, no date or an empty body |
+| `.pages.yml` | Pages CMS config: the Journal editor at app.pagescms.org |
+| `content/journal/*.md` | Journal posts, written in Pages CMS. `draft: true` means saved, not published |
 | `public/index.html` | Home: lede, stance line, latest piece, sign-up link, episode list |
 | `public/about/index.html` | About page (final text from `handover/site/about.md`) |
 | `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for Andika to approve |
@@ -15,7 +19,9 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 | `public/feed.xml` | Podcast feed, hand-built here (decided 5 Dec 2026). Channel only, no items |
 | `templates/piece.html` | Piece page template for stage 10. Not served |
 | `templates/season.html` | Season page template. Not served |
-| `netlify.toml` | Publish folder `public`, headers |
+| `templates/journal-index.html` | Journal index, filled by `build.mjs`. Built only once a post is published. Intro wording is a placeholder for Andika |
+| `templates/journal-post.html` | Journal post template, filled by `build.mjs` |
+| `netlify.toml` | Build command `node build.mjs`, publish folder `dist`, headers |
 
 ## Addresses (permanent once published)
 
@@ -24,6 +30,7 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 | Season episode | `/episodes/<piece id>/`, e.g. `/episodes/s1e01/` |
 | Standalone piece (emergency slot) | `/notes/<name>/` |
 | Season page | `/ar-rum/` for Season 1 |
+| Journal (informal notes, Decision 34) | `/journal/`, posts at `/journal/<name>/` |
 | Start here, Atlas, guides | `/start/`, `/atlas/...`, `/guides/` - each built only once it has checked content from the project. No empty pages |
 
 ## Stage 10 (not before `SIGNOFF.md` exists)
@@ -51,6 +58,16 @@ From `handover/<piece>/`:
    (and the season page once it exists).
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run the link check: every internal link resolves, no `{{` left in the page.
+
+## Journal (Decision 34)
+
+Andika writes posts in Pages CMS (app.pagescms.org, signed in with GitHub). Each save is a
+commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
+
+- Every page in `public/` and the piece and season templates carry `<!-- NAV_JOURNAL -->`
+  after the Episodes link. `build.mjs` turns it into the Journal link once one post is
+  published, and leaves it as an invisible comment before that. Keep the marker on new pages.
+- Post wording is Andika's. Claude Code does not edit posts.
 
 ## Not done yet
 
