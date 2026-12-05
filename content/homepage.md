@@ -37,7 +37,7 @@ Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet ﷺ
 فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ
 فِى بِضْعِ سِنِينَ ۗ لِلَّهِ ٱلْأَمْرُ مِن قَبْلُ وَمِنۢ بَعْدُ ۚ وَيَوْمَئِذٍ يَفْرَحُ ٱلْمُؤْمِنُونَ
 بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ
-— Surah ar-Rum, verses 2 to 5, Arabic text from [Quran.com](https://quran.com/30/2-5)
+— Surah ar-Rum, verses 2 to 5
 
 > (2) The Romans have been defeated
 > (3) in a land nearby. Yet after being defeated they will prevail
@@ -59,11 +59,11 @@ In 622 the tide began to turn when Byzantine's emperor Heraclius defeated the Pe
 
 You can sign up on the [Subscribe](/subscribe/) page. Podcast links will follow.
 
-There is also a [YouTube channel](https://www.youtube.com/channel/UCn9A_HteMuOgpFF05knNBqQ).
+There is also a [YouTube channel](https://www.youtube.com/channel/UCn9A_HteMuOgpFF05knNBqQ). If I watch something interesting, I will save it in a playlist.
 
 ## [Under the sign-up box]
 
-Between episodes I keep a [journal](https://twoempires.substack.com/) of informal notes.
+Between episodes I also keep a [journal](https://twoempires.substack.com/) in Substack.
 
 ## [Last line]
 
