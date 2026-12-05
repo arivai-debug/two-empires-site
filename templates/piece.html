@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}} · Between Two Empires</title>
+<meta name="description" content="{{CENTRAL_QUESTION}}">
+<meta name="author" content="Musafir">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="Between Two Empires" href="/feed.xml">
 </head>
@@ -11,22 +13,53 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="/">Between Two Empires</a>
-<nav aria-label="Main"><a href="/">Episodes</a><a href="/about/">About</a><a href="/feed.xml">Podcast feed</a></nav>
+<nav aria-label="Main"><a href="/">Episodes</a><a href="/about/">About</a><a href="/subscribe/">Subscribe</a></nav>
 </header>
 <main id="main">
+<!--
+Piece page template. Not served. Stage 10 copies it to
+public/episodes/<piece id>/index.html (season episodes) or
+public/notes/<name>/index.html (standalone pieces), only after
+handover/<piece>/SIGNOFF.md exists. Every {{SLOT}} is filled from
+handover/<piece>/ word for word. See site/README.md for the slot list.
+-->
+
+<!-- CORRECTION-NOTICE: keep only while a correction is open; text from handover/<piece>/CORRECTION.md -->
+<p class="correction-notice" role="note">{{CORRECTION_NOTICE}}</p>
+
+<article>
+<p class="meta">{{SEASON_EPISODE}} · {{VERSES}}</p>
 <h1>{{TITLE}}</h1>
+<p class="meta">By Musafir · <time datetime="{{PUBLISH_DATE_ISO}}">{{PUBLISH_DATE}}</time></p>
+
+<p class="question"><span class="label">The question</span> {{CENTRAL_QUESTION}}</p>
+
+<section class="listen" aria-labelledby="listen">
+<h2 id="listen">Listen</h2>
+<audio controls preload="none" src="{{AUDIO_URL}}"></audio>
+<p class="attribution"><a href="{{AUDIO_URL}}">Download the episode</a></p>
+</section>
 
 <section aria-labelledby="passage">
 <h2 id="passage">The passage</h2>
 <div class="passage">
 <p class="arabic" lang="ar" dir="rtl">{{PASSAGE_ARABIC}}</p>
+<p class="attribution">Arabic text: {{ARABIC_SOURCE_LINK}}</p>
 <p>{{PASSAGE_TRANSLATION}}</p>
 <p class="attribution">Translation: The Clear Quran, Dr. Mustafa Khattab. {{TRANSLATION_LINK}}</p>
 </div>
+<p class="themes"><span class="label">Left for further study</span> {{THEMES_NOTE}}</p>
 </section>
 
 <section aria-labelledby="script">
 <h2 id="script">Script</h2>
+<!--
+SCRIPT_HTML comes from handover/<piece>/script.md. Its own headings stay as written.
+Wrap the section under the script's "Comparing notes" heading in
+<aside class="comparing" aria-label="Comparing notes">...</aside>
+and the section under its "Reflection" heading in
+<section class="reflection">...</section>.
+-->
 {{SCRIPT_HTML}}
 </section>
 
@@ -35,15 +68,27 @@
 {{SOURCES_HTML}}
 </section>
 
-<section aria-labelledby="review">
-<h2 id="review">Review status</h2>
+<section aria-labelledby="status">
+<h2 id="status">Review status</h2>
 <p class="review">{{REVIEW_STATUS}}</p>
+<!-- CORRECTION-STATUS: keep only once a piece has been corrected -->
+<p class="review correction-status">{{CORRECTION_STATUS}}</p>
 </section>
 
 <p class="closing">Narration by an AI voice; introduction and reflection by Musafir.</p>
+</article>
+
+<nav class="pager" aria-label="Season">
+<!-- PAGER: links to the previous and next pieces in the season; drop a side when there is none -->
+<a class="prev" href="{{PREV_URL}}">Previous: {{PREV_TITLE}}</a>
+<a class="next" href="{{NEXT_URL}}">Next: {{NEXT_TITLE}}</a>
+</nav>
+
+<p class="signup"><a href="/subscribe/">Get each piece by email or podcast</a>.</p>
 </main>
 <footer>
-<p>Between Two Empires · twoempires.org</p>
+<p><a href="/corrections/">Corrections</a> · <a href="mailto:admin@datuk.org">admin@datuk.org</a></p>
+<p>Written and published by Musafir.</p>
 </footer>
 </body>
 </html>
