@@ -21,7 +21,6 @@ What to keep:
   summary that search engines and link previews show.
 - A line written ![caption](/audio/name.mp3) under "## Episodes" becomes an
   audio player with the caption above it. The MP3 goes in public/audio/.
-  Keep "Narration by an AI voice." in the caption of any AI-narrated audio.
 - The text under "## Episodes" is the "coming soon" note. Delete the text
   (keep the heading) once the first episode is listed.
 
@@ -34,7 +33,7 @@ Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet Muh
 
 ## Episodes
 
-![Listen to the reading, about two and a half minutes. Narration by an AI voice.](/audio/homepage-reading.mp3)
+![Listen to the reading, about two and a half minutes.](/audio/homepage-reading.mp3)
 
 **Season one** begins with *Surah ar-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *ar-Rum*. Verses 2-5 provide the only reference in the Qur'an to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
 
