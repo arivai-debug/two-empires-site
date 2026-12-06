@@ -51,7 +51,7 @@ The Persian ruler sent an army under the command of General Shahrbaraz to Byzant
 
 Muslim commentators recount that news of the Persian victories reached Makkah. In their telling, the early Muslims felt a kinship with the Christian Romans as a people who had received scripture.
 
-The Prophet and his Companions heard of this defeat while in Makkah and were saddened, as the Sassanids were Magians/ Zoroastrians and the Romans were followers of an Abrahamic religion. Polytheists in Makkah took different view, and fortunes of two distant armies became an argument close to home.
+The Prophet and his Companions heard of this defeat while in Makkah and were saddened, Polytheists in Makkah took different view, and fortunes of two distant armies became an argument close to home.
 
 The verses enter that argument at a moment of Roman defeat.
 
