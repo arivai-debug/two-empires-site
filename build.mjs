@@ -87,13 +87,14 @@ function plain(t) {
 // line; a last line that starts with "— " becomes the attribution (<footer>).
 function blocks(s, cls) {
   const chunks = s.lines.join('\n').split(/\n\s*\n/).map(c => c.split('\n').map(l => l.trim()).filter(Boolean)).filter(c => c.length);
-  // A block whose first line starts with Arabic letters is shown as Arabic (right to left, Arabic font),
-  // one line per line as typed; a last line that starts with "— " becomes its source line.
+  // A block whose first line starts with Arabic letters (or a verse number such as "(2)" followed by Arabic)
+  // is shown as Arabic (right to left, Arabic font), its lines joined into one paragraph;
+  // a last line that starts with "— " becomes its source line.
   const AR = /^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
   return chunks.map(c => {
-    if (AR.test(c[0])) {
+    if (AR.test(c[0].replace(/^\(\d+\)\s*/, ''))) {
       const src = c.length > 1 && c.at(-1).startsWith('—') ? c.pop() : null;
-      return `<p class="arabic" lang="ar" dir="rtl">${c.map(inline).join('<br>\n')}</p>` + (src ? `\n<p class="attribution">${inline(src)}</p>` : '');
+      return `<p class="arabic" lang="ar" dir="rtl">${c.map(inline).join(' ')}</p>` + (src ? `\n<p class="attribution">${inline(src)}</p>` : '');
     }
     if (!c.every(l => l.startsWith('>'))) return `<p class="${cls}">${inline(c.join(' '))}</p>`;
     const ls = c.map(l => l.replace(/^>\s?/, ''));

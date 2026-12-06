@@ -27,16 +27,16 @@ This note does not appear on the site.
 
 # Between Two Empires
 
-Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet ﷺ, set between two empires, Byzantium, heir of the east Roman empire (in what is now the Balkans, Greece and Turkey) and the Sassanids/ Persia.
+Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet Muhammad ﷺ, set between two empires, Byzantium, heir of the eastern Roman Empire, in what is now the Balkans, Greece and Turkey, and Sassanid Persia. The first season follows an episode in that war through a few verses of the Qur’an and the accounts of those who heard them in Makkah.
 
 ## Episodes
 
-**Season one** begins with *Surah al-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *al-Rum*. Verses 2-5 provide the only reference in the Quran to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
+**Season one** begins with *Surah ar-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *ar-Rum*. Verses 2-5 provide the only reference in the Qur'an to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
 
-غُلِبَتِ ٱلرُّومُ
-فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ
-فِى بِضْعِ سِنِينَ ۗ لِلَّهِ ٱلْأَمْرُ مِن قَبْلُ وَمِنۢ بَعْدُ ۚ وَيَوْمَئِذٍ يَفْرَحُ ٱلْمُؤْمِنُونَ
-بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ
+(2) غُلِبَتِ ٱلرُّومُ
+(3) فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ
+(4) فِى بِضْعِ سِنِينَ ۗ لِلَّهِ ٱلْأَمْرُ مِن قَبْلُ وَمِنۢ بَعْدُ ۚ وَيَوْمَئِذٍ يَفْرَحُ ٱلْمُؤْمِنُونَ
+(5) بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ
 — Surah ar-Rum, verses 2 to 5
 
 > (2) The Romans have been defeated
@@ -45,25 +45,31 @@ Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet ﷺ
 > (5) in God's help. He helps whomsoever He will, and He is the Mighty, the Merciful.
 > — *The Study Quran*, Seyyed Hossein Nasr
 
-According to the majority of commentators, these verses were revealed in response to the disbelievers heckling the Muslims after the Persian had defeated the Byzantine in Syria. 
+Commentators connect these verses to the disbelievers heckling the Muslims after the Persians had defeated the Byzantines in Syria.
 
-Persian ruler sent an army under the command of General Shahrbaraz to Byzantium. These forces conquered parts of Syria, taking Damascus in 613 and Jerusalem in 614, during which time another Sassanid army under General Shahin had conquered Egypt and laid siege to Constantinople.
+The Persian ruler sent an army under the command of General Shahrbaraz to Byzantium. These forces conquered parts of Syria, taking Damascus and Jerusalem, during which time another Sassanid army under General Shahin had conquered Egypt and laid siege to Constantinople.
 
-For many people the complete defeat of the Byzantine Empire seemed *imminent*.
+Muslim commentators recount that news of the Persian victories reached Makkah. In their telling, the early Muslims felt a kinship with the Christian Romans as a people who had received scripture.
 
-The Prophet and his Companions heard of this defeat while in Makkah and were saddened, as the Sassanids were Magians and the Romans were followers of an Abrahamic religion. Despite the defeats they had suffered, the Quran predicted that the Byzantines would prevail *within a few years*.
+The Prophet and his Companions heard of this defeat while in Makkah and were saddened, as the Sassanids were Magians/ Zoroastrians and the Romans were followers of an Abrahamic religion. Polytheists in Makkah took different view, and fortunes of two distant armies became an argument close to home.
 
-In 622 the tide began to turn when Byzantine's emperor Heraclius defeated the Persians at Issus. This was the first in a series of victories that culminated in the Battle of Nineveh in 627.
+The verses enter that argument at a moment of Roman defeat.
+
+Despite the defeats they had suffered, the Qur'an predicted that the Byzantines would prevail.
+
+The tide began to turn when the Byzantine emperor Heraclius defeated the Persians at Issus. This was the first in a series of victories that culminated in the Battle of Nineveh.
+
+That is where the first season begins.
 
 ## Follow the series
 
-You can sign up on the [Subscribe](/subscribe/) page. Podcast links will follow.
+You can sign up on the [Subscribe](/subscribe/) page. Podcast links will appear here as episodes become available.
 
-There is also a [YouTube channel](https://www.youtube.com/channel/UCn9A_HteMuOgpFF05knNBqQ). If I watch something interesting, I will save it in a playlist.
+There is also a [YouTube channel](https://www.youtube.com/channel/UCn9A_HteMuOgpFF05knNBqQ). I also collect talks and videos that catch my interest in playlists.
 
 ## [Under the sign-up box]
 
-Between episodes I also keep a [journal](https://twoempires.substack.com/) in Substack.
+Between episodes I also keep a [journal](https://twoempires.substack.com/) in Substack, sometimes I write about something I’ve read or a podcast I’ve listened to.
 
 ## [Last line]
 
