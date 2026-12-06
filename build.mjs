@@ -92,6 +92,9 @@ function blocks(s, cls) {
   // a last line that starts with "— " becomes its source line.
   const AR = /^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
   return chunks.map(c => {
+    // Audio: a line written ![caption](/audio/file.mp3) becomes a player with the caption above it.
+    const au = c.length === 1 && c[0].match(/^!\[([^\]]*)\]\(([^)\s]+\.mp3)\)$/i);
+    if (au) return `<p class="listen">${inline(au[1])}</p>\n<audio controls preload="metadata" src="${au[2].replace(/"/g, '&quot;')}">Your browser cannot play this audio. <a href="${au[2].replace(/"/g, '&quot;')}">Download the MP3</a>.</audio>`;
     if (AR.test(c[0].replace(/^\(\d+\)\s*/, ''))) {
       const src = c.length > 1 && c.at(-1).startsWith('—') ? c.pop() : null;
       return `<p class="arabic" lang="ar" dir="rtl">${c.map(inline).join(' ')}</p>` + (src ? `\n<p class="attribution">${inline(src)}</p>` : '');
