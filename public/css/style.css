@@ -9,7 +9,9 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 header,main,footer{max-width:var(--w);margin:0 auto;padding:0 1.25rem}
 header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;padding-top:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
 .brand{font-weight:700;text-decoration:none;color:var(--ink);font-size:1.2rem}
-nav a{margin-left:1.25rem;font-size:1rem}
+/* Decision 42: six menu items; they wrap onto a second line on narrow screens */
+nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+nav a{font-size:1rem}
 main{padding-top:2rem;padding-bottom:3rem}
 h1{font-size:2rem;line-height:1.25;margin:0 0 1rem}
 h2{font-size:1.35rem;margin:2.25rem 0 .75rem}
