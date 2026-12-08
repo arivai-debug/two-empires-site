@@ -13,6 +13,19 @@
 <link>https://twoempires.org/</link>
 </image>
 <!-- ITEMS:START (Stage 10 adds one item per published piece, after SIGNOFF.md exists) -->
+<item>
+<title>The Romans Have Been Defeated</title>
+<link>https://twoempires.org/episodes/s1e01/</link>
+<guid isPermaLink="true">https://twoempires.org/episodes/s1e01/</guid>
+<pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+<description>Season 1, Episode 1 · Surah ar-Rum 30:1-7. Why did a war between two faraway empires matter so much to the first Muslims in Mecca? Narrated in a synthetic voice designed for this series. Recitation by Mishary Rashid Alafasy, via alquran.cloud.</description>
+<enclosure url="https://twoempires.org/audio/s1e01.mp3" length="16515374" type="audio/mpeg"/>
+<itunes:author>Musafir</itunes:author>
+<itunes:duration>1032</itunes:duration>
+<itunes:season>1</itunes:season>
+<itunes:episode>1</itunes:episode>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
 <!-- ITEMS:END -->
 </channel>
 </rss>
