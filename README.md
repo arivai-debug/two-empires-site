@@ -33,7 +33,17 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 | Standalone piece (emergency slot) | `/notes/<name>/` |
 | Season page | `/ar-rum/` for Season 1 |
 | Journal (informal notes, Decision 34) | `/journal/`, posts at `/journal/<name>/` |
-| Start here, Atlas, guides | `/start/`, `/atlas/...`, `/guides/` - each built only once it has checked content from the project. No empty pages |
+| Before the Qur'an (the plan's Start here page, Decision 41) | `/before-the-quran/` |
+| Atlas | `/atlas/`, with `/atlas/maps/`, `/atlas/timeline/`, `/atlas/glossary/`, `/atlas/sources/` (Who's who of sources) |
+| Guides (season discussion guides) | `/guides/` |
+
+Decision 42 (6 Dec 2026): every planned page is on the site now as a placeholder, even with no content:
+Before the Qur'an, the four Atlas pages and the Atlas index, `/ar-rum/` and `/guides/`. Each placeholder
+carries `<meta name="robots" content="noindex">`; remove that line when the page's real content is
+published. Placeholder wording is Andika's to approve. Real content follows the project's review rules.
+`/ar-rum/` is a placeholder in `public/`; at the season's launch it is replaced from `templates/season.html`.
+Menu on every page: Episodes, Before the Qur'an, Atlas, Journal, About, Subscribe. Footer: Season one,
+Guides, Corrections, email. Keep both on any new page.
 
 ## Stage 10 (not before `SIGNOFF.md` exists)
 
@@ -56,10 +66,11 @@ From `handover/<piece>/`:
 | `CORRECTION_NOTICE`, `CORRECTION_STATUS` | `CORRECTION.md`, only if it exists. Otherwise delete those two paragraphs |
 | `PREV_*`, `NEXT_*` | The season's other published pages. Delete a side with no page |
 
-3. Add the piece to the `LATEST` and `EPISODES` markers in `templates/home.html`
-   (and the season page once it exists).
-   With the first episode, delete the "Season one begins..." text under `## Episodes`
-   in `content/homepage.md` (keep the heading).
+3. Add the piece to the `LATEST` and `EPISODES` markers in `templates/home.html`,
+   and to the episode list on `public/ar-rum/index.html` (until that page is replaced
+   from `templates/season.html`). Leave `content/homepage.md` as it is: the text under
+   `## Episodes` (the homepage reading, the Arabic and the quote) stays after the first
+   episode (decided by Andika, 8 Dec 2026).
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run the link check: every internal link resolves, no `{{` left in the page.
 
@@ -88,7 +99,7 @@ commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
 
 - Kit account not opened: the Subscribe page has an empty form slot.
 - Podcast feed: owner email (it will be hello@twoempires.org) and category are not set.
-- Where the audio files are hosted is not decided.
+- Audio hosting was decided on 8 Dec 2026 (decision 48): episode audio is served from this site at `/audio/<piece id>.mp3`. The feed entry for an episode is still to be written at stage 10.
 
 ## Notes moved from page comments
 
