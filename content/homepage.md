@@ -37,7 +37,7 @@ Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet Muh
 
 ![Listen to the reading, about three and a half minutes.](/audio/homepage-reading.mp3)
 
-Narrated in a synthetic voice designed for this series. Recitation by Mishary Rashid Alafasy, via alquran.cloud.
+Narrated in a synthetic voice designed for Musafir. Recitation by Mishary Rashid Alafasy, via alquran.cloud.
 
 **Season one** begins with *Surah ar-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *ar-Rum*. Verses 2-5 provide the only reference in the Qur'an to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
 

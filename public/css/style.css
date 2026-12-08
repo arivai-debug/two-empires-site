@@ -35,6 +35,7 @@ audio{width:100%;margin:.25rem 0}
 .reflection{border-top:2px solid var(--accent);margin-top:2.5rem;padding-top:.5rem}
 .correction-notice{background:#fff4e5;border:1px solid #e0b070;padding:.75rem 1rem;margin:0 0 1.5rem}
 .correction-status{margin-top:-1rem}
+.revision-note{margin-top:-1rem}
 .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:1rem;margin-top:2rem;font-size:1rem}
 .pager a{margin:0}
 .signup{margin-top:2rem}

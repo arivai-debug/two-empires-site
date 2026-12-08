@@ -63,6 +63,7 @@ From `handover/<piece>/`:
 | `SCRIPT_HTML` | `script.md`, converted to HTML. Wrap its "Comparing notes" section in `<aside class="comparing">` and its "Reflection" section in `<section class="reflection">` |
 | `SOURCES_HTML` | `record.csv`, the source column, as a list with links |
 | `REVIEW_STATUS` | `SIGNOFF.md`, the review status line |
+| `REVISION_NOTE` | `page.md`, only if it has that heading. Otherwise delete that paragraph and its comment. A revision that corrects no error is not a correction (first used for S1E01, 8 Dec 2026) |
 | `CORRECTION_NOTICE`, `CORRECTION_STATUS` | `CORRECTION.md`, only if it exists. Otherwise delete those two paragraphs |
 | `PREV_*`, `NEXT_*` | The season's other published pages. Delete a side with no page |
 
