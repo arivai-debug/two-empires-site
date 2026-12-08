@@ -1,0 +1,88 @@
+/* VOICE everyday study, quiet and careful, like the series itself
+   IDEA a student's ruled notebook page laid beside the mushaf: the passage, then letter drills
+   PICTURE the seven verses set large; tapping a letter lights every place it occurs
+   COLOUR the series palette: paper, ink, brown-grey, one rust accent
+   TYPE Amiri Quran for the Arabic, Georgia for English (the site's face)
+   LAYOUT title, letter chips, passage full width; then five lessons of letter cards; then practice */
+.letters{color-scheme:light;--bg:light-dark(#faf7f2,#191613);--ink:light-dark(#1d1b18,#eee8de);--mut:light-dark(#6b655c,#a9a196);--line:light-dark(#ddd5c8,#3a342d);--acc:light-dark(#7a3e1d,#e0955f);--card:light-dark(#fffdf9,#221e1a);--soft:light-dark(#f2ebe0,#2a2420)}
+.letters[data-theme=light]{color-scheme:light}
+.letters[data-theme=dark]{color-scheme:dark}
+.letters *{box-sizing:border-box;min-width:0}
+.letters{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif;overflow-x:clip}
+.letters .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.letters .wrap{max-width:1100px;margin:0 auto}
+.letters h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.letters h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 6px;font-weight:700}
+.letters .lede{color:var(--mut);max-width:62ch;margin:0 0 22px}
+.letters .ar{font-family:"Amiri Quran","Amiri","Scheherazade New",serif;direction:rtl}
+.letters .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.letters .chip{font:inherit;font-size:15px;min-height:44px;padding:4px 14px 4px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.letters .chip b{font-family:"Amiri","Amiri Quran",serif;font-size:24px;font-weight:400;line-height:1}
+.letters .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.letters .chip:focus-visible,.letters button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.letters .readout{min-height:1.6em;color:var(--mut);margin:0 0 12px;font-size:16px}
+.letters .readout strong{color:var(--acc)}
+.letters .passage{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,34px);font-size:clamp(26px,3.6vw,38px);line-height:2.3;text-align:right}
+.letters .passage .v{display:inline}
+.letters .vn{font-family:Georgia,serif;font-size:15px;color:var(--mut);margin:0 6px;direction:ltr;unicode-bidi:isolate}
+.letters .hit{color:var(--acc)}
+.letters .src{font-size:14px;color:var(--mut);margin-top:10px}
+.letters .src a{color:var(--acc)}
+.letters .lesson{border-top:1px solid var(--line)}
+.letters .lhead{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:18px;max-width:70ch}
+.letters .lnum{color:var(--acc);font-size:15px}
+.letters .lnote{color:var(--mut);margin:0}
+.letters .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.letters .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 18px 14px;display:grid;gap:10px;align-content:start}
+.letters .top{display:flex;gap:16px;align-items:center}
+.letters .big{font-family:"Amiri","Amiri Quran",serif;font-size:76px;line-height:1.1;width:100px;overflow:hidden;text-align:center;color:var(--acc);flex:none}
+.letters .nm{font-size:22px;font-weight:700;line-height:1.2}
+.letters .nm span{font-family:"Amiri",serif;font-weight:400;margin-left:8px;color:var(--mut)}
+.letters .ct{font-size:14px;color:var(--mut)}
+.letters .snd{margin:0;font-size:16px}
+.letters .forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.letters .forms div{background:var(--soft);border-radius:4px;padding:4px 2px 6px}
+.letters .forms .g{font-family:"Amiri",serif;font-size:32px;line-height:1.5;display:block;direction:rtl}
+.letters .forms small{font-size:13px;color:var(--mut)}
+.letters .forms .na .g{color:var(--line)}
+.letters .join{font-size:14px;color:var(--mut);margin:0}
+.letters .cite{font-size:13px;color:var(--mut);white-space:nowrap}
+.letters .ex{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.letters .ex li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.letters .ex .w{font-family:"Amiri Quran","Amiri",serif;font-size:28px;line-height:1.7;direction:rtl;grid-row:span 2}
+.letters .ex .tr{font-style:italic;font-size:16px}
+.letters .ex .gl{font-size:14px;color:var(--mut)}
+.letters .look{font-size:14px;margin:0;padding:8px 10px;background:var(--soft);border-radius:4px}
+.letters .look .ar{font-size:22px}
+.letters .known{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);min-height:44px;cursor:pointer}
+.letters .known input{width:20px;height:20px;accent-color:var(--acc)}
+.letters .practice{background:var(--soft)}
+.letters .quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:16px}
+.letters .qword{background:var(--card);border:1px solid var(--line);border-radius:6px;text-align:center;padding:20px 10px}
+.letters .qword .ar{font-size:clamp(48px,8vw,72px);line-height:1.8;display:block}
+.letters .qword .gl{color:var(--mut);font-size:15px}
+.letters .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.letters .opts button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer}
+.letters .opts button.ok{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.letters .opts button.no{text-decoration:line-through;color:var(--mut)}
+.letters .qfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.letters .fb{min-height:1.6em;margin:0}
+.letters .next{font:inherit;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+.letters .how{color:var(--mut);font-size:15px}
+.letters .how p{max-width:70ch}
+.letters .srcs{padding-left:1.2em;max-width:80ch}
+.letters .srcs li{margin-bottom:8px}
+.letters .how a{color:var(--acc)}
+@media(max-width:700px){.letters .quiz{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){.letters .big{font-size:60px;width:64px}
+.letters .forms .g{font-size:26px}
+}
+
+/* Page frame for /letters/: the heading sits in the site's reading column; the lessons use the full width. */
+main.letters-page{max-width:none;padding:0}
+.letters-top{max-width:var(--w);margin:0 auto;padding:2rem 1.25rem 1.5rem}
+.letters-top h1{margin:0 0 .75rem}
+.letters-top .lede{margin:0}
+/* Site rule .passage (a quoted passage) must not touch the lesson's passage box */
+.letters .passage{margin:0}
