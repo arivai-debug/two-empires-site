@@ -3,7 +3,7 @@
 The twoempires.org site. Plain static files, no framework. One small build step
 (`build.mjs`, plain Node, no packages) runs on Netlify, not on this machine: it copies
 `public/` to `dist/`, builds the homepage from `content/homepage.md`, and adds the journal pages (Decision 34). Node is not installed here.
-Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
+Structure agreed with the author on 5 Dec 2026 (site structure doc in the project).
 
 | Path | What it is |
 |---|---|
@@ -11,17 +11,17 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 | `build.mjs` | Netlify build: `public/` plus journal posts into `dist/`. Fails, and keeps the old deploy live, if a post has no title, no date or an empty body |
 | `.pages.yml` | Pages CMS config: the Journal editor at app.pagescms.org |
 | `content/journal/*.md` | Journal posts, written in Pages CMS. `draft: true` means saved, not published |
-| `content/homepage.md` | Homepage words, in Markdown. Andika edits this file by hand. The note at its top says what can change |
+| `content/homepage.md` | Homepage words, in Markdown. The author edits this file by hand. The note at its top says what can change |
 | `templates/home.html` | Homepage layout (head, nav, badge, wadi sketch, LATEST and EPISODES markers, footer). `build.mjs` fills it from `content/homepage.md` into `dist/index.html`. There is no `public/index.html` |
 | `public/about/index.html` | About page (final text from `handover/site/about.md`) |
-| `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for Andika to approve |
+| `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for the author to approve |
 | `public/corrections/index.html` | Corrections page (no entries yet) |
 | `public/404.html` | Not found |
 | `public/feed.xml` | Podcast feed, hand-built here (decided 5 Dec 2026). Channel only, no items |
 | `public/img/`, `public/favicon.ico` | Artwork (5 Dec 2026): `podcast-cover.jpg` (3000×3000, named in `feed.xml`), `share.jpg` (1200×630, the `og:image` on every page), tab icons. Sources and other sizes are in `../artwork/` |
 | `templates/piece.html` | Piece page template for stage 10. Not served |
 | `templates/season.html` | Season page template. Not served |
-| `templates/journal-index.html` | Journal index, filled by `build.mjs`. Built only once a post is published. Intro wording is a placeholder for Andika |
+| `templates/journal-index.html` | Journal index, filled by `build.mjs`. Built only once a post is published. Intro wording is a placeholder for the author |
 | `templates/journal-post.html` | Journal post template, filled by `build.mjs` |
 | `netlify.toml` | Build command `node build.mjs`, publish folder `dist`, headers |
 
@@ -40,7 +40,7 @@ Structure agreed with Andika on 5 Dec 2026 (site structure doc in the project).
 Decision 42 (6 Dec 2026): every planned page is on the site now as a placeholder, even with no content:
 Before the Qur'an, the four Atlas pages and the Atlas index, `/ar-rum/` and `/guides/`. Each placeholder
 carries `<meta name="robots" content="noindex">`; remove that line when the page's real content is
-published. Placeholder wording is Andika's to approve. Real content follows the project's review rules.
+published. Placeholder wording is the author's to approve. Real content follows the project's review rules.
 `/ar-rum/` is a placeholder in `public/`; at the season's launch it is replaced from `templates/season.html`.
 Menu on every page: Episodes, Before the Qur'an, Atlas, Journal, About, Subscribe. Footer: Season one,
 Guides, Corrections, email. Keep both on any new page.
@@ -59,7 +59,7 @@ From `handover/<piece>/`:
 | `PASSAGE_ARABIC`, `ARABIC_SOURCE_LINK` | `page.md` |
 | `PASSAGE_TRANSLATION`, `TRANSLATION_LINK` | `page.md` (link must be a page naming Khattab as translator) |
 | `THEMES_NOTE` | `page.md` |
-| `AUDIO_URL`, `PUBLISH_DATE`, `PUBLISH_DATE_ISO` | `page.md` (filled by Andika at stage 10) |
+| `AUDIO_URL`, `PUBLISH_DATE`, `PUBLISH_DATE_ISO` | `page.md` (filled by the author at stage 10) |
 | `SCRIPT_HTML` | `script.md`, converted to HTML. Wrap its "Comparing notes" section in `<aside class="comparing">` and its "Reflection" section in `<section class="reflection">` |
 | `SOURCES_HTML` | `record.csv`, the source column, as a list with links |
 | `REVIEW_STATUS` | `SIGNOFF.md`, the review status line |
@@ -71,7 +71,7 @@ From `handover/<piece>/`:
    and to the episode list on `public/ar-rum/index.html` (until that page is replaced
    from `templates/season.html`). Leave `content/homepage.md` as it is: the text under
    `## Episodes` (the homepage reading, the Arabic and the quote) stays after the first
-   episode (decided by Andika, 8 Dec 2026).
+   episode (decided by the author, 8 Dec 2026).
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run the link check: every internal link resolves, no `{{` left in the page.
 
@@ -88,13 +88,13 @@ The journal and the email list moved to Substack: https://twoempires.substack.co
 
 ## Journal (Decision 34)
 
-Andika writes posts in Pages CMS (app.pagescms.org, signed in with GitHub). Each save is a
+The author writes posts in Pages CMS (app.pagescms.org, signed in with GitHub). Each save is a
 commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
 
 - Every page in `public/` and the piece and season templates carry `<!-- NAV_JOURNAL -->`
   after the Episodes link. `build.mjs` turns it into the Journal link once one post is
   published, and leaves it as an invisible comment before that. Keep the marker on new pages.
-- Post wording is Andika's. Claude Code does not edit posts.
+- Post wording is the author's. Claude Code does not edit posts.
 
 ## Not done yet
 
@@ -105,5 +105,5 @@ commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
 ## Notes moved from page comments
 
 - The About page text and the homepage lede come from `handover/site/about.md`. Do not edit the wording on the pages.
-- Homepage wording lives in `content/homepage.md` (5 Dec 2026) and is Andika's. Claude Code changes it only when Andika asks.
+- Homepage wording lives in `content/homepage.md` (5 Dec 2026) and is the author's. Claude Code changes it only when the author asks.
 - The Subscribe page wording and the Journal index intro (`templates/journal-index.html`) are placeholders. The author has yet to approve them.
