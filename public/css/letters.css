@@ -86,3 +86,13 @@ main.letters-page{max-width:none;padding:0}
 .letters-top .lede{margin:0}
 /* Site rule .passage (a quoted passage) must not touch the lesson's passage box */
 .letters .passage{margin:0}
+
+/* Fit the lessons to the site's reading column (8 Dec 2026, author's request) */
+.letters .band{padding-left:1.25rem;padding-right:1.25rem}
+.letters .wrap{max-width:calc(var(--w) - 2.5rem)}
+.letters .lesson{border-top:0}
+.letters .lesson>.wrap{border-top:1px solid var(--line);padding-top:clamp(24px,4vw,56px)}
+.letters .lesson{padding-top:0}
+.letters .quiz{grid-template-columns:minmax(0,1fr)}
+.letters .cards{grid-template-columns:minmax(0,1fr)}
+.letters .passage{font-size:clamp(24px,3vw,30px);line-height:2.2}
