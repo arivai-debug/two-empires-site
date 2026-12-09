@@ -16,7 +16,7 @@ Structure agreed with the author on 5 Dec 2026 (site structure doc in the projec
 | `partials/nav.html`, `partials/footer.html` | The top menu and the footer, once for the whole site. Every page carries `<!-- SITE_NAV -->` and `<!-- SITE_FOOTER -->` instead of its own copy; `build.mjs` fills them and marks the current menu link. A menu change is one edit here |
 | `content/episodes/<piece id>/` | One essay page: `page.md`, `script.md`, `sources.md` from the signed handover, word for word, plus `CORRECTION.md` if a correction is open. See `content/episodes/README.md`. A folder here is published on the next deploy |
 | `templates/home.html` | Homepage layout (head, nav, badge, wadi sketch, LATEST and EPISODES markers, footer). `build.mjs` fills it from `content/homepage.md` into `dist/index.html`. There is no `public/index.html` |
-| `public/about/index.html` | About page (final text from `handover/site/about.md`) |
+| `public/about/index.html` | About page (final text from `website/about.md` (in the author's local folder)) |
 | `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for the author to approve |
 | `public/corrections/index.html` | Corrections page (no entries yet) |
 | `public/404.html` | Not found |
@@ -50,7 +50,7 @@ Guides, Corrections, email. Both live in `partials/`; a new page carries `<!-- S
 
 ## Stage 10 (not before `SIGNOFF.md` exists)
 
-From `handover/<piece>/`:
+From `essays/<piece id>/handover/` in the author's local folder (the same path as in the project files):
 
 1. Create `content/episodes/<piece id>/` and copy `page.md`, `script.md` (the page form) and `sources.md`
    into it, word for word. Copy `CORRECTION.md` too if it exists. Never copy `SIGNOFF.md`, `README.md`
@@ -98,6 +98,6 @@ commit to `content/journal/`, and Netlify rebuilds. Nothing to do here by hand.
 
 ## Notes moved from page comments
 
-- The About page text and the homepage lede come from `handover/site/about.md`. Do not edit the wording on the pages.
+- The About page text and the homepage lede come from `website/about.md` (in the author's local folder). Do not edit the wording on the pages.
 - Homepage wording lives in `content/homepage.md` (5 Dec 2026) and is the author's. Claude Code changes it only when the author asks.
 - The Subscribe page wording and the Journal index intro (`templates/journal-index.html`) are placeholders. The author has yet to approve them.
