@@ -183,6 +183,144 @@ if (posts.length) {
     .replace(/(<!-- POSTS:START[\s\S]*?-->)[\s\S]*?(<!-- POSTS:END -->)/, (_, a, b) => `${a}\n${list}\n${b}`);
   fs.writeFileSync(path.join(OUT, 'journal', 'index.html'), idx);
 }
+// Essay pages (scaling setup, 9 Dec 2026): each folder content/episodes/<id>/ holds the signed
+// handover files page.md, script.md and sources.md, copied word for word. The page is built from
+// templates/piece.html into /episodes/<id>/. See content/episodes/README.md.
+function slotsOf(file) {
+  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const out = {};
+  let key = null;
+  for (const line of raw.split('\n')) {
+    const h = line.match(/^##\s+([A-Z_]+)\s*$/);
+    if (h) { key = h[1]; out[key] = []; continue; }
+    if (/^#\s/.test(line)) { key = null; continue; }
+    if (key) out[key].push(line);
+  }
+  for (const k of Object.keys(out)) out[k] = out[k].join('\n').trim();
+  return out;
+}
+function paragraphs(text) {
+  return text.split(/\n\s*\n/).map(p => p.split('\n').map(l => l.trim()).join(' ').trim()).filter(Boolean);
+}
+// script.md: paragraphs; "### Comparing notes" opens the aside, closed at <!-- comparing-notes:end -->;
+// "### Reflection" opens the reflection section, closed at the end. The spoken closing line
+// (between <!-- closing-line:start --> and <!-- closing-line:end -->) is left out: the template
+// carries the written line.
+function scriptHtml(md, id) {
+  const src = md.replace(/\r\n/g, '\n').replace(/<!-- closing-line:start -->[\s\S]*?<!-- closing-line:end -->/, '');
+  const out = [];
+  let open = null;
+  const close = () => { if (open) out.push(open === 'aside' ? '</aside>' : '</section>'); open = null; };
+  for (const chunk of src.split(/\n\s*\n/).map(c => c.trim()).filter(Boolean)) {
+    if (chunk === '<!-- comparing-notes:end -->') { if (open === 'aside') close(); continue; }
+    if (/^<!--[\s\S]*-->$/.test(chunk)) continue;
+    const h = chunk.match(/^###\s+(.*)$/);
+    if (h) {
+      close();
+      if (/^comparing notes$/i.test(h[1])) { out.push('<aside class="comparing" aria-label="Comparing notes">'); open = 'aside'; }
+      else if (/^reflection$/i.test(h[1])) { out.push('<section class="reflection">'); open = 'section'; }
+      else fail(`episodes/${id}/script.md: unknown heading "${h[1]}" (only "Comparing notes" and "Reflection")`);
+      out.push(`<h3>${inline(h[1])}</h3>`);
+      continue;
+    }
+    if (/^#/.test(chunk)) fail(`episodes/${id}/script.md: only "### " headings are allowed`);
+    out.push(`<p>${inline(chunk.split('\n').map(l => l.trim()).join(' '))}</p>`);
+  }
+  close();
+  return out.join('\n');
+}
+// sources.md: "### " headings, "- " lists, paragraphs.
+function sourcesHtml(md) {
+  const out = [];
+  for (const chunk of md.replace(/\r\n/g, '\n').split(/\n\s*\n/).map(c => c.trim()).filter(Boolean)) {
+    const h = chunk.match(/^###\s+(.*)$/);
+    if (h) { out.push(`<h3>${inline(h[1])}</h3>`); continue; }
+    const lines = chunk.split('\n');
+    if (lines.every(l => l.startsWith('- '))) {
+      out.push('<ul>', ...lines.map(l => `<li>${inline(l.slice(2).trim())}</li>`), '</ul>');
+    } else out.push(`<p>${inline(lines.map(l => l.trim()).join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+function buildEpisodes() {
+  const dir = path.join(ROOT, 'content', 'episodes');
+  if (!fs.existsSync(dir)) return;
+  const ids = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
+  const eps = ids.map(id => {
+    if (!/^[a-z0-9-]+$/.test(id)) fail(`content/episodes/${id}: folder name must be lowercase letters, numbers and hyphens`);
+    if (fs.existsSync(path.join(PUB, 'episodes', id))) fail(`episode ${id} is both in content/episodes/ and in public/episodes/; keep one`);
+    const at = f => path.join(dir, id, f);
+    for (const f of ['page.md', 'script.md', 'sources.md']) if (!fs.existsSync(at(f))) fail(`content/episodes/${id}: ${f} is missing`);
+    return { id, slots: slotsOf(at('page.md')), at };
+  });
+  const tpl = fs.readFileSync(path.join(TPL, 'piece.html'), 'utf8');
+  eps.forEach((ep, i) => {
+    const s = ep.slots, id = ep.id;
+    const need = ['TITLE', 'SEASON_EPISODE', 'VERSES', 'CENTRAL_QUESTION', 'PASSAGE_ARABIC', 'ARABIC_SOURCE_LINK',
+      'PASSAGE_TRANSLATION', 'TRANSLATION_LINK', 'THEMES_NOTE', 'AUDIO_URL', 'PUBLISH_DATE', 'PUBLISH_DATE_ISO', 'REVIEW_STATUS'];
+    for (const k of need) if (!s[k] || /^\(to be filled/i.test(s[k])) fail(`content/episodes/${id}/page.md: ${k} is empty`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.PUBLISH_DATE_ISO)) fail(`content/episodes/${id}/page.md: PUBLISH_DATE_ISO must look like 2026-12-08`);
+    if (!/^Reviewed by the author, .+\. Not reviewed by an outside scholar\.$/.test(s.REVIEW_STATUS))
+      fail(`content/episodes/${id}/page.md: REVIEW_STATUS must be the status line from SIGNOFF.md`);
+    const lines = t => t.split('\n').map(l => inline(l.trim())).filter(Boolean).join('<br>\n');
+    const vals = {
+      TITLE: esc(s.TITLE), CENTRAL_QUESTION: inline(s.CENTRAL_QUESTION), SEASON_EPISODE: inline(s.SEASON_EPISODE),
+      VERSES: inline(s.VERSES), PUBLISH_DATE: esc(s.PUBLISH_DATE), PUBLISH_DATE_ISO: s.PUBLISH_DATE_ISO,
+      AUDIO_URL: esc(s.AUDIO_URL), PASSAGE_ARABIC: lines(s.PASSAGE_ARABIC), ARABIC_SOURCE_LINK: inline(s.ARABIC_SOURCE_LINK),
+      PASSAGE_TRANSLATION: lines(s.PASSAGE_TRANSLATION), TRANSLATION_LINK: inline(s.TRANSLATION_LINK),
+      THEMES_NOTE: inline(s.THEMES_NOTE), REVIEW_STATUS: inline(s.REVIEW_STATUS),
+      SCRIPT_HTML: scriptHtml(fs.readFileSync(ep.at('script.md'), 'utf8'), id),
+      SOURCES_HTML: sourcesHtml(fs.readFileSync(ep.at('sources.md'), 'utf8')),
+    };
+    let html = tpl.replace(/<head>/, '<head>').replace('{{TITLE}} · Between', `${vals.TITLE} · Between`)
+      .replace('content="{{CENTRAL_QUESTION}}"', `content="${esc(s.CENTRAL_QUESTION)}"`);
+    // Optional paragraphs: kept only when their slot has text.
+    const cor = fs.existsSync(ep.at('CORRECTION.md')) ? slotsOf(ep.at('CORRECTION.md')) : {};
+    const optional = { CORRECTION_NOTICE: cor.CORRECTION_NOTICE, REVISION_NOTE: s.REVISION_NOTE, CORRECTION_STATUS: cor.CORRECTION_STATUS };
+    for (const [k, v] of Object.entries(optional)) {
+      if (v) vals[k] = inline(v);
+      else html = html.replace(new RegExp(`\\n?<p class="[^"]*"[^>]*>\\{\\{${k}\\}\\}</p>`), '');
+    }
+    // Pager: the season's other episodes in this folder, by id. A side with no page is dropped.
+    const prev = eps[i - 1], next = eps[i + 1];
+    if (!prev && !next) html = html.replace(/\n<nav class="pager"[\s\S]*?<\/nav>\n/, '\n');
+    else {
+      if (prev) Object.assign(vals, { PREV_URL: `/episodes/${prev.id}/`, PREV_TITLE: esc(prev.slots.TITLE) });
+      else html = html.replace(/\n<a class="prev"[^\n]*/, '');
+      if (next) Object.assign(vals, { NEXT_URL: `/episodes/${next.id}/`, NEXT_TITLE: esc(next.slots.TITLE) });
+      else html = html.replace(/\n<a class="next"[^\n]*/, '');
+    }
+    // The template's working notes are not served.
+    html = html.replace(/\n?<!--(?! SITE_NAV| SITE_FOOTER| NAV_JOURNAL)[\s\S]*?-->/g, '');
+    html = html.replace(/<main id="main">\n+/, '<main id="main">\n').replace(/\n{3,}/g, '\n\n');
+    for (const [k, v] of Object.entries(vals)) html = html.replaceAll(`{{${k}}}`, () => v);
+    if (html.includes('{{')) fail(`episode ${id}: unfilled {{ slot`);
+    fs.mkdirSync(path.join(OUT, 'episodes', id), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'episodes', id, 'index.html'), html);
+    console.log(`built: episode ${id} from content/episodes/${id}/`);
+  });
+}
+buildEpisodes();
+
+// Shared menu and footer (scaling setup, 9 Dec 2026): every page carries <!-- SITE_NAV --> and
+// <!-- SITE_FOOTER -->, filled here from partials/nav.html and partials/footer.html, so a menu
+// change is one edit. The menu link whose address is the longest start of the page's address is
+// marked as the current page ("/" only on the homepage).
+const NAV = fs.readFileSync(path.join(ROOT, 'partials', 'nav.html'), 'utf8').trim();
+const FOOTER = fs.readFileSync(path.join(ROOT, 'partials', 'footer.html'), 'utf8').trim();
+const navLinks = [...NAV.matchAll(/<a href="([^"]+)">/g)].map(m => m[1]);
+for (const f of htmlFiles(OUT)) {
+  let s = fs.readFileSync(f, 'utf8');
+  if (!s.includes('<!-- SITE_NAV -->') && !s.includes('<!-- SITE_FOOTER -->')) continue;
+  const rel = path.relative(OUT, f).split(path.sep).join('/');
+  const url = '/' + rel.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  const cur = url === '/' ? '/' : navLinks.filter(h => h !== '/' && url.startsWith(h)).sort((a, b) => b.length - a.length)[0];
+  const nav = cur ? NAV.replace(`<a href="${cur}">`, `<a href="${cur}" aria-current="page">`) : NAV;
+  s = s.replace('<!-- SITE_NAV -->', () => nav).replace('<!-- SITE_FOOTER -->', () => FOOTER);
+  fs.writeFileSync(f, s);
+}
+console.log('built: shared menu and footer from partials/');
+
 // Journal link in the nav: Substack if set, else the on-site journal once a post exists.
 const navHref = JOURNAL_URL || (posts.length ? '/journal/' : '');
 if (navHref) {
