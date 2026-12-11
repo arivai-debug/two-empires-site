@@ -3,8 +3,8 @@ HOMEPAGE TEXT for twoempires.org
 
 This file holds the words on the homepage. Edit them here, save, and publish.
 The build turns this file into the homepage. The page itself is built from
-templates/home.html, which holds the layout, the menu, the camel badge, the
-wadi drawing and the footer. Those are not edited here.
+templates/home.html, which holds the layout, the menu, the camel badge and the
+footer. Those are not edited here.
 
 What you can edit:
 - Any sentence, and the headings that start with "## " (they show on the page).
