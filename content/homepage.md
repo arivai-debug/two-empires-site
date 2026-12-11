@@ -23,8 +23,13 @@ What to keep:
   summary that search engines and link previews show.
 - A line written ![caption](/audio/name.mp3) under "## Episodes" becomes an
   audio player with the caption above it. The MP3 goes in public/audio/.
-  Keep the line under the player that says the narration is a synthetic voice
-  and names the reciter (Decision 44).
+- A line written ![caption](https://www.youtube.com/watch?v=ID "/img/poster.jpg")
+  becomes a YouTube player with the caption above it. The page shows the
+  poster (in public/img/) until a visitor presses play; only then does the
+  player load, from youtube-nocookie.com. The captions live on YouTube.
+- Keep the line under the player that says the voice is synthetic and names
+  the reciter. For the homepage reading video it is the Decision 54 wording;
+  any other narrated audio keeps the Decision 50 wording.
 - The text under "## Episodes" is the "coming soon" note. Delete the text
   (keep the heading) once the first episode is listed.
 
@@ -37,9 +42,9 @@ Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet Muh
 
 ## [Episodes]
 
-![Listen to the reading, about three and a half minutes.](/audio/homepage-reading.mp3)
+![Watch the reading, about three and a half minutes.](https://www.youtube.com/watch?v=JTJYBIuNX7g "/img/homepage-reading-poster.jpg")
 
-Narrated in a synthetic voice designed for Musafir. Recitation by Mishary Rashid Alafasy, via alquran.cloud.
+Voice and presenter are synthetic, designed for Musafir. Recitation by Mishary Rashid Alafasy, via alquran.cloud.
 
 **Season one** begins with *Surah ar-Rum*. The surah takes its name from the mention of the defeat of the Byzantines, or Romans, *ar-Rum*. Verses 2-5 provide the only reference in the Qur'an to political events contemporary to Muhammad and his followers beyond the Arabian Peninsula.
 
