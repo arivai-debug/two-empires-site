@@ -244,7 +244,7 @@ function sourcesHtml(md) {
 }
 function buildEpisodes() {
   const dir = path.join(ROOT, 'content', 'episodes');
-  if (!fs.existsSync(dir)) return;
+  if (!fs.existsSync(dir)) return buildEpisodeList([]);
   const ids = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
   const eps = ids.map(id => {
     if (!/^[a-z0-9-]+$/.test(id)) fail(`content/episodes/${id}: folder name must be lowercase letters, numbers and hyphens`);
@@ -299,13 +299,52 @@ function buildEpisodes() {
     fs.writeFileSync(path.join(OUT, 'episodes', id, 'index.html'), html);
     console.log(`built: episode ${id} from content/episodes/${id}/`);
   });
+  buildEpisodeList(eps);
+}
+// Episodes page (11 Dec 2026): /episodes/ lists every episode in content/episodes/, grouped by season,
+// newest first, from templates/episodes.html. The homepage is a separate page. Add a season here
+// before its first episode goes in content/episodes/.
+const SEASONS = { 1: { name: 'Season one: ar-Rum', url: '/ar-rum/' } };
+function buildEpisodeList(eps) {
+  const bySeason = new Map();
+  for (const ep of eps) {
+    const s = ep.slots, m = s.SEASON_EPISODE.match(/^Season (\d+), Episode (\d+)$/);
+    if (!m) fail(`content/episodes/${ep.id}/page.md: SEASON_EPISODE must look like "Season 1, Episode 1"`);
+    if (!SEASONS[m[1]]) fail(`season ${m[1]} has no name yet: add it to SEASONS in build.mjs`);
+    if (!bySeason.has(+m[1])) bySeason.set(+m[1], []);
+    bySeason.get(+m[1]).push({ ...ep, n: +m[2] });
+  }
+  const html = [...bySeason.keys()].sort((a, b) => b - a).map(n => {
+    const season = SEASONS[n];
+    const cards = bySeason.get(n).sort((a, b) => b.n - a.n).map(ep => {
+      const s = ep.slots, url = `/episodes/${ep.id}/`;
+      return `<li class="episode-card">
+<p class="meta">${inline(s.SEASON_EPISODE)} · ${inline(s.VERSES)} · <time datetime="${s.PUBLISH_DATE_ISO}">${esc(s.PUBLISH_DATE)}</time></p>
+<h3><a href="${url}">${esc(s.TITLE)}</a></h3>
+<p class="question"><span class="label">The question</span> ${inline(s.CENTRAL_QUESTION)}</p>
+<p class="status">${inline(s.REVIEW_STATUS)}</p>
+<p class="more"><a href="${url}" aria-label="Read ${esc(s.TITLE)}">Read the essay</a> · <a href="${url}#listen" aria-label="Listen to ${esc(s.TITLE)}">Listen</a></p>
+</li>`;
+    }).join('\n');
+    return `<section aria-labelledby="season-${n}">
+<h2 class="season-title" id="season-${n}"><a href="${season.url}">${esc(season.name)}</a></h2>
+<ul class="episode-list">
+${cards}
+</ul>
+</section>`;
+  }).join('\n');
+  fs.mkdirSync(path.join(OUT, 'episodes'), { recursive: true });
+  let page = fs.readFileSync(path.join(TPL, 'episodes.html'), 'utf8');
+  page = page.replace(/<!-- EPISODES_LIST[\s\S]*?-->/, () => html || '<p class="empty">The first episode is coming soon.</p>');
+  fs.writeFileSync(path.join(OUT, 'episodes', 'index.html'), page);
+  console.log(`built: episodes page with ${eps.length} episode(s)`);
 }
 buildEpisodes();
 
 // Shared menu and footer (scaling setup, 9 Dec 2026): every page carries <!-- SITE_NAV --> and
 // <!-- SITE_FOOTER -->, filled here from partials/nav.html and partials/footer.html, so a menu
 // change is one edit. The menu link whose address is the longest start of the page's address is
-// marked as the current page ("/" only on the homepage).
+// marked as the current page. The homepage has no menu link of its own (the site name links to it).
 const NAV = fs.readFileSync(path.join(ROOT, 'partials', 'nav.html'), 'utf8').trim();
 const FOOTER = fs.readFileSync(path.join(ROOT, 'partials', 'footer.html'), 'utf8').trim();
 const navLinks = [...NAV.matchAll(/<a href="([^"]+)">/g)].map(m => m[1]);
@@ -314,7 +353,7 @@ for (const f of htmlFiles(OUT)) {
   if (!s.includes('<!-- SITE_NAV -->') && !s.includes('<!-- SITE_FOOTER -->')) continue;
   const rel = path.relative(OUT, f).split(path.sep).join('/');
   const url = '/' + rel.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
-  const cur = url === '/' ? '/' : navLinks.filter(h => h !== '/' && url.startsWith(h)).sort((a, b) => b.length - a.length)[0];
+  const cur = navLinks.filter(h => h === url || (h !== '/' && url.startsWith(h))).sort((a, b) => b.length - a.length)[0];
   const nav = cur ? NAV.replace(`<a href="${cur}">`, `<a href="${cur}" aria-current="page">`) : NAV;
   s = s.replace('<!-- SITE_NAV -->', () => nav).replace('<!-- SITE_FOOTER -->', () => FOOTER);
   fs.writeFileSync(f, s);

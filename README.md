@@ -15,6 +15,7 @@ Structure agreed with the author on 5 Dec 2026 (site structure doc in the projec
 | `content/homepage.md` | Homepage words, in Markdown. The author edits this file by hand. The note at its top says what can change |
 | `partials/nav.html`, `partials/footer.html` | The top menu and the footer, once for the whole site. Every page carries `<!-- SITE_NAV -->` and `<!-- SITE_FOOTER -->` instead of its own copy; `build.mjs` fills them and marks the current menu link. A menu change is one edit here |
 | `content/episodes/<piece id>/` | One essay page: `page.md`, `script.md`, `sources.md` from the signed handover, word for word, plus `CORRECTION.md` if a correction is open. See `content/episodes/README.md`. A folder here is published on the next deploy |
+| `templates/episodes.html` | Episodes page layout (11 Dec 2026). `build.mjs` fills it with every episode in `content/episodes/`, grouped by season, newest first, into `dist/episodes/index.html`. Season names are in `SEASONS` in `build.mjs` |
 | `templates/home.html` | Homepage layout (head, nav, badge, wadi sketch, LATEST and EPISODES markers, footer). `build.mjs` fills it from `content/homepage.md` into `dist/index.html`. There is no `public/index.html` |
 | `public/about/index.html` | About page (final text from `website/about.md` (in the author's local folder)) |
 | `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for the author to approve |
@@ -32,6 +33,8 @@ Structure agreed with the author on 5 Dec 2026 (site structure doc in the projec
 
 | Page | Address |
 |---|---|
+| Episodes (all episodes; the menu's Episodes link) | `/episodes/` |
+| Homepage (the site name links to it; no menu item) | `/` |
 | Season episode | `/episodes/<piece id>/`, e.g. `/episodes/s1e01/` |
 | Standalone piece (emergency slot) | `/notes/<name>/` |
 | Season page | `/ar-rum/` for Season 1 |
@@ -66,6 +69,7 @@ From `essays/<piece id>/handover/` in the author's local folder (the same path a
    from `templates/season.html`). Leave `content/homepage.md` as it is: the text under
    `## Episodes` (the homepage reading, the Arabic and the quote) stays after the first
    episode (decided by the author, 8 Dec 2026).
+   The Episodes page (`/episodes/`) needs no hand edit: the build lists the new folder there.
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run `node build.mjs` and the link check: every internal link resolves, no `{{` left in the page.
 
