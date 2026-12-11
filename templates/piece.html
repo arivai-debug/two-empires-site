@@ -20,15 +20,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="/"><img src="/img/logo-badge.svg" alt="" width="36" height="36">Between Two Empires</a>
-<nav aria-label="Main"><a href="/">Episodes</a><a href="/before-the-quran/">Before the Qur'an</a><a href="/atlas/">Atlas</a><a href="/words/">Words</a><!-- NAV_JOURNAL --><a href="/about/">About</a><a href="/subscribe/">Subscribe</a></nav>
+<!-- SITE_NAV -->
 </header>
 <main id="main">
 <!--
-Piece page template. Not served. Stage 10 copies it to
-public/episodes/<piece id>/index.html (season episodes) or
-public/notes/<name>/index.html (standalone pieces), only after
-handover/<piece>/SIGNOFF.md exists. Every {{SLOT}} is filled from
-handover/<piece>/ word for word. See site/README.md for the slot list.
+Essay page template. Not served. build.mjs fills it from
+content/episodes/<piece id>/ (page.md, script.md, sources.md, CORRECTION.md)
+and writes /episodes/<piece id>/. See content/episodes/README.md.
 -->
 
 <!-- CORRECTION-NOTICE: keep only while a correction is open; text from handover/<piece>/CORRECTION.md -->
@@ -95,9 +93,6 @@ and the section under its "Reflection" heading in
 
 <p class="signup"><a href="/subscribe/">Get each piece by email or podcast</a>.</p>
 </main>
-<footer>
-<p><a href="/ar-rum/">Season one: ar-Rum</a> · <a href="/guides/">Guides</a> · <a href="/corrections/">Corrections</a> · <a href="mailto:hello@twoempires.org">hello@twoempires.org</a></p>
-<p>Written and published by Musafir.</p>
-</footer>
+<!-- SITE_FOOTER -->
 </body>
 </html>
