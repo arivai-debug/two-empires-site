@@ -15,8 +15,10 @@ What you can edit:
 What to keep:
 - The six headings, in this order. The build stops with a message if one is
   missing, and the old homepage stays live.
-- The two headings in [square brackets]. They are labels for you only and do
-  not show on the page.
+- The headings in [square brackets]. They are labels for you only and do
+  not show on the page. Put a heading in brackets to hide it; the title under
+  "# " is then still read by search engines and screen readers.
+- A section with no text under it is left off the page.
 - The first paragraph under "# " is the grey introduction. It is also the
   summary that search engines and link previews show.
 - A line written ![caption](/audio/name.mp3) under "## Episodes" becomes an
@@ -29,11 +31,11 @@ What to keep:
 This note does not appear on the site.
 -->
 
-# Between Two Empires
+# [Between Two Empires]
 
 Between Two Empires reads the Qur'an in its world: the Arabia of the Prophet Muhammad ﷺ, set between two empires, Byzantium, heir of the eastern Roman Empire, in what is now the Balkans, Greece and Turkey, and Sassanid Persia. The first season follows an episode in that war through a few verses of the Qur’an and the accounts of those who heard them in Makkah.
 
-## Episodes
+## [Episodes]
 
 ![Listen to the reading, about three and a half minutes.](/audio/homepage-reading.mp3)
 
@@ -69,16 +71,10 @@ The tide began to turn when the Byzantine emperor Heraclius defeated the Persian
 
 That is where the first season begins.
 
-## Follow the series
-
-You can sign up on the [Subscribe](/subscribe/) page. Podcast links will appear here as episodes become available.
-
-There is also a [YouTube channel](https://www.youtube.com/channel/UCn9A_HteMuOgpFF05knNBqQ). I also collect talks and videos that catch my interest in playlists.
+## [Follow the series]
 
 ## [Under the sign-up box]
 
-Between episodes I also keep a [journal](https://twoempires.substack.com/) in Substack, sometimes I write about something I’ve read or a podcast I’ve listened to.
-
 ## [Last line]
 
-[About the series](/about/)
+[All episodes](/episodes/) · [Journal](https://twoempires.substack.com/) · [About](/about/)

@@ -16,7 +16,7 @@ Structure agreed with the author on 5 Dec 2026 (site structure doc in the projec
 | `partials/nav.html`, `partials/footer.html` | The top menu and the footer, once for the whole site. Every page carries `<!-- SITE_NAV -->` and `<!-- SITE_FOOTER -->` instead of its own copy; `build.mjs` fills them and marks the current menu link. A menu change is one edit here |
 | `content/episodes/<piece id>/` | One essay page: `page.md`, `script.md`, `sources.md` from the signed handover, word for word, plus `CORRECTION.md` if a correction is open. See `content/episodes/README.md`. A folder here is published on the next deploy |
 | `templates/episodes.html` | Episodes page layout (11 Dec 2026). `build.mjs` fills it with every episode in `content/episodes/`, grouped by season, newest first, into `dist/episodes/index.html`. Season names are in `SEASONS` in `build.mjs` |
-| `templates/home.html` | Homepage layout (head, nav, badge, wadi sketch, LATEST and EPISODES markers, footer). `build.mjs` fills it from `content/homepage.md` into `dist/index.html`. There is no `public/index.html` |
+| `templates/home.html` | Homepage layout (head, nav, badge, wadi sketch, an "All episodes" link, footer; no episode list since 11 Dec 2026). `build.mjs` fills it from `content/homepage.md` into `dist/index.html`. There is no `public/index.html` |
 | `public/about/index.html` | About page (final text from `website/about.md` (in the author's local folder)) |
 | `public/subscribe/index.html` | Email sign-up (Kit form slot) and podcast links. Wording is a placeholder for the author to approve |
 | `public/corrections/index.html` | Corrections page (no entries yet) |
@@ -64,12 +64,12 @@ From `essays/<piece id>/handover/` in the author's local folder (the same path a
    the spoken closing line is left out (the template carries the written line), the revision note,
    correction paragraphs and the season pager appear only when they have content. The build fails,
    and the old deploy stays live, if a slot is empty or the status line is not in its fixed form.
-3. Add the piece to the `LATEST` and `EPISODES` markers in `templates/home.html`,
-   and to the episode list on `public/ar-rum/index.html` (until that page is replaced
+3. Add the piece to the episode list on `public/ar-rum/index.html` (until that page is replaced
    from `templates/season.html`). Leave `content/homepage.md` as it is: the text under
    `## Episodes` (the homepage reading, the Arabic and the quote) stays after the first
    episode (decided by the author, 8 Dec 2026).
    The Episodes page (`/episodes/`) needs no hand edit: the build lists the new folder there.
+   The homepage has no episode list (11 Dec 2026): it links to `/episodes/`.
 4. Add an item between the `ITEMS` markers in `public/feed.xml`.
 5. Run `node build.mjs` and the link check: every internal link resolves, no `{{` left in the page.
 
