@@ -129,12 +129,14 @@ function buildHome() {
   const h2 = (s, attr = '') => hidden(s.heading) ? [] : [`<h2${attr}>${inline(s.heading)}</h2>`];
   const slots = {
     DESCRIPTION: plain(lede[0]),
-    H1: inline(top.heading),
+    // A title in [square brackets] stays on the page for search engines and screen readers, but is not shown.
+    H1: hidden(top.heading) ? `<h1 class="visually-hidden">${inline(shown(top.heading))}</h1>` : `<h1>${inline(top.heading)}</h1>`,
     LEDE: [`<p class="lede">${inline(lede[0])}</p>`, ...lede.slice(1).map(p => `<p>${inline(p)}</p>`)].join('\n'),
     HOW_IT_WORKS: [...h2(how), ...paras(how).map(p => `<p>${inline(p)}</p>`)].join('\n'),
-    EPISODES_HEADING: inline(shown(eps.heading)),
+    EPISODES_HEADING: h2(eps).join(''),
     EPISODES_NOTE: blocks(eps, 'empty').map(b => b + '\n').join(''),
-    FOLLOW: [...h2(follow, ' id="signup"'), ...paras(follow).map(p => `<p>${inline(p)}</p>`)].join('\n'),
+    // The sign-up section is left out when it has no text (11 Dec 2026).
+    FOLLOW: paras(follow).length ? ['<section class="signup"' + (hidden(follow.heading) ? '>' : ' aria-labelledby="signup">'), ...h2(follow, ' id="signup"'), ...paras(follow).map(p => `<p>${inline(p)}</p>`), '</section>'].join('\n') : '',
     UNDER_SIGNUP: paras(under).map(p => `<p>${inline(p)}</p>\n`).join(''),
     LAST_LINE: paras(last).map(p => `<p class="links">${inline(p)}</p>`).join('\n'),
   };
