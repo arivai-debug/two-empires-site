@@ -39,6 +39,11 @@ and writes /episodes/<piece id>/. See content/episodes/README.md.
 
 <p class="question"><span class="label">The question</span> {{CENTRAL_QUESTION}}</p>
 
+<section class="watch" aria-labelledby="watch">
+<h2 id="watch">Watch</h2>
+{{VIDEO_HTML}}
+</section>
+
 <section class="listen" aria-labelledby="listen">
 <h2 id="listen">Listen</h2>
 <audio controls preload="none" src="{{AUDIO_URL}}"></audio>
@@ -71,6 +76,11 @@ and the section under its "Reflection" heading in
 <section aria-labelledby="sources">
 <h2 id="sources">Sources</h2>
 {{SOURCES_HTML}}
+</section>
+
+<section class="pictures" aria-labelledby="pictures">
+<h2 id="pictures">Pictures and maps</h2>
+{{PICTURES_HTML}}
 </section>
 
 <section aria-labelledby="status">
