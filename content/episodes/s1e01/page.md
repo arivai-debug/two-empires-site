@@ -77,3 +77,11 @@ Revised 8 December 2026. The essay was edited, the hadith grades moved from the 
 ## REVIEW_STATUS
 
 Reviewed by the author, 8 December 2026. Not reviewed by an outside scholar.
+
+## VIDEO
+
+![Watch the episode, about eighteen minutes.](https://youtu.be/wV2hhy1w2Ys "/img/s1e01-video-poster.jpg")
+
+## VIDEO_NOTE
+
+Voice and presenter are synthetic, designed for Musafir. Recitation by Mishary Rashid Alafasy, via alquran.cloud.

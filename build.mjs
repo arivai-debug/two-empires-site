@@ -83,6 +83,19 @@ function plain(t) {
   return t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*/g, '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+// YouTube: a line written ![caption](https://www.youtube.com/watch?v=ID "/img/poster.jpg") becomes the
+// caption plus a poster that links to the video. A click swaps the poster for the player from
+// youtube-nocookie.com, so nothing loads from YouTube until a visitor presses play. YT_SCRIPT goes once
+// on each page that has a player.
+function ytEmbed(line, where) {
+  const yt = line.trim().match(/^!\[([^\]]*)\]\(https:\/\/(?:www\.youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})(?:\s+"([^"]+)")?\)$/);
+  if (!yt) return null;
+  const [, cap, id, poster] = yt;
+  if (poster && !fs.existsSync(path.join(ROOT, 'public', poster))) fail(`${where}: poster not found: public${poster}`);
+  const img = poster ? `<img src="${poster.replace(/"/g, '&quot;')}" alt="" width="1280" height="720">` : '';
+  return `<p class="listen">${inline(cap)}</p>\n<div class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v=${id}" data-id="${id}" aria-label="Play the video: ${plain(cap)}">${img}<span class="yt-button" aria-hidden="true"></span></a></div>`;
+}
+const YT_SCRIPT = `\n<script>document.querySelectorAll('.yt-play').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label').replace(/^Play the video: /,'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';a.parentNode.replaceChild(f,a);}));</script>`;
 // Paragraphs, plus quotes: a block whose lines all start with ">" becomes a <blockquote>, one <p> per
 // line; a last line that starts with "— " becomes the attribution (<footer>).
 function blocks(s, cls) {
@@ -95,17 +108,9 @@ function blocks(s, cls) {
     // Audio: a line written ![caption](/audio/file.mp3) becomes a player with the caption above it.
     const au = c.length === 1 && c[0].match(/^!\[([^\]]*)\]\(([^)\s]+\.mp3)\)$/i);
     if (au) return `<p class="listen">${inline(au[1])}</p>\n<audio controls preload="metadata" src="${au[2].replace(/"/g, '&quot;')}">Your browser cannot play this audio. <a href="${au[2].replace(/"/g, '&quot;')}">Download the MP3</a>.</audio>`;
-    // YouTube: a line written ![caption](https://www.youtube.com/watch?v=ID "/img/poster.jpg") becomes the
-    // caption plus a poster that links to the video. A click swaps the poster for the player from
-    // youtube-nocookie.com, so nothing loads from YouTube until a visitor presses play.
-    const yt = c.length === 1 && c[0].match(/^!\[([^\]]*)\]\(https:\/\/(?:www\.youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})(?:\s+"([^"]+)")?\)$/);
-    if (yt) {
-      const [, cap, id, poster] = yt;
-      if (poster && !fs.existsSync(path.join(ROOT, 'public', poster))) fail(`homepage.md: poster not found: public${poster}`);
-      const img = poster ? `<img src="${poster.replace(/"/g, '&quot;')}" alt="" width="1280" height="720">` : '';
-      return `<p class="listen">${inline(cap)}</p>\n<div class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v=${id}" data-id="${id}" aria-label="Play the video: ${plain(cap)}">${img}<span class="yt-button" aria-hidden="true"></span></a></div>`
-        + `\n<script>document.querySelectorAll('.yt-play').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label').replace(/^Play the video: /,'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';a.parentNode.replaceChild(f,a);}));</script>`;
-    }
+    // YouTube: see ytEmbed below.
+    const yt = c.length === 1 && ytEmbed(c[0], 'homepage.md');
+    if (yt) return yt + YT_SCRIPT;
     if (AR.test(c[0].replace(/^\(\d+\)\s*/, ''))) {
       const src = c.length > 1 && c.at(-1).startsWith('—') ? c.pop() : null;
       return `<p class="arabic" lang="ar" dir="rtl">${c.map(inline).join(' ')}</p>` + (src ? `\n<p class="attribution">${inline(src)}</p>` : '');
@@ -327,6 +332,17 @@ function buildEpisodeList(eps) {
     if (!bySeason.has(+m[1])) bySeason.set(+m[1], []);
     bySeason.get(+m[1]).push({ ...ep, n: +m[2] });
   }
+  // Optional video: "## VIDEO" in page.md holds one YouTube line (as on the homepage), and "## VIDEO_NOTE"
+  // the disclosure line shown under the player. A video without its note stops the build.
+  let anyVideo = false;
+  const video = ep => {
+    if (!ep.slots.VIDEO) return '';
+    const v = ytEmbed(ep.slots.VIDEO, `content/episodes/${ep.id}/page.md VIDEO`);
+    if (!v) fail(`content/episodes/${ep.id}/page.md: VIDEO must be one line like ![caption](https://youtu.be/ID "/img/poster.jpg")`);
+    if (!ep.slots.VIDEO_NOTE) fail(`content/episodes/${ep.id}/page.md: VIDEO needs a VIDEO_NOTE (the synthetic voice and presenter line)`);
+    anyVideo = true;
+    return `\n${v}\n<p class="video-note">${inline(ep.slots.VIDEO_NOTE)}</p>`;
+  };
   const html = [...bySeason.keys()].sort((a, b) => b - a).map(n => {
     const season = SEASONS[n];
     const cards = bySeason.get(n).sort((a, b) => b.n - a.n).map(ep => {
@@ -334,7 +350,7 @@ function buildEpisodeList(eps) {
       return `<li class="episode-card">
 <p class="meta">${inline(s.SEASON_EPISODE)} · ${inline(s.VERSES)} · <time datetime="${s.PUBLISH_DATE_ISO}">${esc(s.PUBLISH_DATE)}</time></p>
 <h3><a href="${url}">${esc(s.TITLE)}</a></h3>
-<p class="question"><span class="label">The question</span> ${inline(s.CENTRAL_QUESTION)}</p>
+<p class="question"><span class="label">The question</span> ${inline(s.CENTRAL_QUESTION)}</p>${video(ep)}
 <p class="status">${inline(s.REVIEW_STATUS)}</p>
 <p class="more"><a href="${url}" aria-label="Read ${esc(s.TITLE)}">Read the essay</a> · <a href="${url}#listen" aria-label="Listen to ${esc(s.TITLE)}">Listen</a></p>
 </li>`;
@@ -349,6 +365,7 @@ ${cards}
   fs.mkdirSync(path.join(OUT, 'episodes'), { recursive: true });
   let page = fs.readFileSync(path.join(TPL, 'episodes.html'), 'utf8');
   page = page.replace(/<!-- EPISODES_LIST[\s\S]*?-->/, () => html || '<p class="empty">The first episode is coming soon.</p>');
+  if (anyVideo) page = page.replace('</main>', () => YT_SCRIPT.trim() + '\n</main>');
   fs.writeFileSync(path.join(OUT, 'episodes', 'index.html'), page);
   console.log(`built: episodes page with ${eps.length} episode(s)`);
 }
