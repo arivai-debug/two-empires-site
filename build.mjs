@@ -315,6 +315,13 @@ function sourcesHtml(md) {
   }
   return out.join('\n');
 }
+// related-passages.md (optional): other verses that bear on the passage, each with its label. Same
+// marks as sources.md. A first "### Related passages" heading is dropped (the template has the
+// heading), and a paragraph that is one **bold** line becomes a sub-heading.
+function relatedHtml(md) {
+  const body = md.replace(/\r\n/g, '\n').replace(/^\s*###\s+Related passages\s*\n/i, '');
+  return sourcesHtml(body).replace(/^<p><strong>([^<]+)<\/strong><\/p>$/gm, '<h3>$1</h3>');
+}
 function buildEpisodes() {
   const dir = path.join(ROOT, 'content', 'episodes');
   if (!fs.existsSync(dir)) return buildEpisodeList([]);
@@ -349,9 +356,12 @@ function buildEpisodes() {
     let html = tpl.replace(/<head>/, '<head>').replace('{{TITLE}} · Between', `${vals.TITLE} · Between`)
       .replace('content="{{CENTRAL_QUESTION}}"', `content="${esc(s.CENTRAL_QUESTION)}"`);
     // Optional section (15 Dec 2026): the Pictures and maps list from figures.md, dropped when there is none.
-    // The video in page.md shows on the Episodes page card only, not on the essay page (Andika, 15 Dec 2026).
+    // The video in page.md shows on the Episodes page card only, not on the essay page (15 Dec 2026).
     if (fg.figs.length) vals.PICTURES_HTML = picturesHtml(fg);
     else html = html.replace(/\n<section class="pictures"[\s\S]*?<\/section>\n/, '\n');
+    // Optional section: Related passages from related-passages.md, dropped when the essay has none.
+    if (fs.existsSync(ep.at('related-passages.md'))) vals.RELATED_HTML = relatedHtml(fs.readFileSync(ep.at('related-passages.md'), 'utf8'));
+    else html = html.replace(/\n<section class="related"[\s\S]*?<\/section>\n/, '\n');
     // Optional paragraphs: kept only when their slot has text.
     const cor = fs.existsSync(ep.at('CORRECTION.md')) ? slotsOf(ep.at('CORRECTION.md')) : {};
     const optional = { CORRECTION_NOTICE: cor.CORRECTION_NOTICE, REVISION_NOTE: s.REVISION_NOTE, CORRECTION_STATUS: cor.CORRECTION_STATUS };
