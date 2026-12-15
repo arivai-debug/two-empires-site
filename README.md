@@ -56,7 +56,7 @@ Guides, Corrections, email. Both live in `partials/`; a new page carries `<!-- S
 From `essays/<piece id>/handover/` in the author's local folder (the same path as in the project files):
 
 1. Create `content/episodes/<piece id>/` and copy `page.md`, `script.md` (the page form) and `sources.md`
-   into it, word for word. Copy `CORRECTION.md` too if it exists. Never copy `SIGNOFF.md`, `README.md`
+   into it, word for word. Copy `related-passages.md` and `CORRECTION.md` too if they exist. Never copy `SIGNOFF.md`, `README.md`
    or `record.csv`: they are working files and this repository is public.
 2. In the copied `page.md`, fill `PUBLISH_DATE` and `PUBLISH_DATE_ISO`, and add a `## REVIEW_STATUS`
    heading with the status line from `SIGNOFF.md`, word for word. Copy the audio to `public/audio/<piece id>.mp3`.

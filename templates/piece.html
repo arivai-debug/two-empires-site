@@ -25,7 +25,7 @@
 <main id="main">
 <!--
 Essay page template. Not served. build.mjs fills it from
-content/episodes/<piece id>/ (page.md, script.md, sources.md, CORRECTION.md)
+content/episodes/<piece id>/ (page.md, script.md, sources.md, related-passages.md, CORRECTION.md)
 and writes /episodes/<piece id>/. See content/episodes/README.md.
 -->
 
@@ -67,6 +67,11 @@ and the section under its "Reflection" heading in
 <section class="reflection">...</section>.
 -->
 {{SCRIPT_HTML}}
+</section>
+
+<section class="related" aria-labelledby="related">
+<h2 id="related">Related passages</h2>
+{{RELATED_HTML}}
 </section>
 
 <section aria-labelledby="sources">
