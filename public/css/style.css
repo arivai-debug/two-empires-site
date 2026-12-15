@@ -110,7 +110,6 @@ blockquote footer{border:0;padding:0;margin-top:.5rem;font-size:.9rem;color:var(
   .fig-wide{clear:both;margin:1.75rem 0;padding:.5rem;background:#fff;border:1px solid var(--rule)}
   .fig-wide img{border:0}
 }
-@media (min-width:56rem){.fig-right,.fig-pair{margin-right:-4rem}.fig-wide{margin-left:-4rem;margin-right:-4rem}.comparing .fig-wide{margin-left:0;margin-right:0}}
 article h2,article h3,.comparing,.reflection,.passage{clear:both}
 .pictures ul{padding-left:1.1rem;font-size:.95rem}
 .pictures p{font-size:.95rem;color:var(--muted)}
