@@ -9,7 +9,8 @@ so add one only after the essay is signed off.
 | `page.md` | `page.md`, word for word | Fill `PUBLISH_DATE` (8 December 2026) and `PUBLISH_DATE_ISO` (2026-12-08). Add `## REVIEW_STATUS` with the line from `SIGNOFF.md`. `## REVISION_NOTE` only if the handover has it. Other headings (such as `AUDIO_FILE`) are ignored |
 | `script.md` | `script.md` (the page form), word for word | `### Comparing notes` and `### Reflection` are the only headings. The spoken closing line between its markers is left off the page |
 | `sources.md` | `sources.md`, word for word | `### ` headings, `- ` lists and paragraphs |
-| `## VIDEO`, `## VIDEO_NOTE` in `page.md` | Added at the site, optional (15 Dec 2026) | One YouTube line, `![caption](https://youtu.be/ID "/img/poster.jpg")`, with the poster in `public/img/`; and the disclosure line shown under the player. Shown on the Episodes page card. A video without its note stops the build |
+| `## VIDEO`, `## VIDEO_NOTE` in `page.md` | Added at the site, optional (15 Dec 2026) | One YouTube line, `![caption](https://youtu.be/ID "/img/poster.jpg")`, with the poster in `public/img/`; and the disclosure line shown under the player. Shown on the Episodes page card only, not on the essay page. A video without its note stops the build |
+| `figures.md` | Added at the site, optional (15 Dec 2026) | Pictures and maps placed before named paragraphs of `script.md`, with captions and credits; listed again under Pictures and maps. The script's words are not touched. Images go in `public/img/<piece id>/`. Format at the head of `s1e01/figures.md` |
 | `CORRECTION.md` | Only while a correction exists | `## CORRECTION_NOTICE` and/or `## CORRECTION_STATUS` |
 
 Never copy `SIGNOFF.md`, `README.md` or `record.csv` here: this repository is public, and those are

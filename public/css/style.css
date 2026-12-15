@@ -92,3 +92,29 @@ blockquote footer{border:0;padding:0;margin-top:.5rem;font-size:.9rem;color:var(
 /* Homepage reading (6 Dec 2026): caption above the player */
 .listen{color:var(--muted);font-size:.95rem;margin:0 0 .25rem}
 .listen + audio{margin-bottom:1.25rem}
+/* Essay pictures and maps (15 Dec 2026), from content/episodes/<id>/figures.md: floated beside the text on wide screens, full width on phones */
+.fig{margin:1.25rem 0 1.5rem;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.fig img.map{background:#efe6d4}
+.fig figcaption{margin-top:.45rem}
+.fig .credit{display:block;font-size:.8rem;margin-top:.15rem}
+.fig-row{display:flex;gap:.6rem;align-items:flex-start}
+.fig-row figure{margin:0;flex:1 1 0;min-width:0}
+.fig-row figure figcaption{margin-top:.35rem}
+.fig-row + figcaption{border-top:1px solid var(--rule);padding-top:.4rem;margin-top:.6rem}
+.fig-wide .fig-row figure:has(img[src*="helmet"]){flex:0 0 32%}
+.fig-wide .fig-row{align-items:center}
+@media (min-width:44rem){
+  .fig-right,.fig-pair{float:right;clear:right;width:17rem;margin:.35rem 0 1rem 1.5rem;padding:.5rem;background:#fff;border:1px solid var(--rule)}
+  .fig-right img,.fig-pair img{border:0}
+  .fig-wide{clear:both;margin:1.75rem 0;padding:.5rem;background:#fff;border:1px solid var(--rule)}
+  .fig-wide img{border:0}
+}
+article h2,article h3,.comparing,.reflection,.passage{clear:both}
+.pictures ul{padding-left:1.1rem;font-size:.95rem}
+.pictures p{font-size:.95rem;color:var(--muted)}
+/* Essay listen bar (15 Dec 2026): stays at the top of the screen while the reader scrolls */
+.listen-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.75rem;background:var(--bg);border-bottom:1px solid var(--rule);padding:.5rem 0;margin:1.5rem 0}
+.listen-bar h2{margin:0;font-size:1rem}
+.listen-bar audio{flex:1 1 auto;min-width:0;height:2.5rem}
+.listen-bar .download{font-size:.85rem;white-space:nowrap}

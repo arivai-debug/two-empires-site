@@ -220,11 +220,64 @@ function slotsOf(file) {
 function paragraphs(text) {
   return text.split(/\n\s*\n/).map(p => p.split('\n').map(l => l.trim()).join(' ').trim()).filter(Boolean);
 }
+// figures.md (optional, 15 Dec 2026): pictures and maps for the essay page, added at the site. Each
+// "## " heading is the first words of the script.md paragraph the figure goes before; "## NOTES" is
+// the closing note of the Pictures and maps list. See the head of content/episodes/s1e01/figures.md.
+function figuresOf(file, id) {
+  const where = `content/episodes/${id}/figures.md`;
+  const figs = []; let fig = null, img = null, notes = null;
+  for (const raw of fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n')) {
+    const line = raw.trim();
+    const h = line.match(/^##\s+(.*)$/);
+    if (h) {
+      img = null;
+      if (h[1] === 'NOTES') { fig = null; notes = []; continue; }
+      notes = null; fig = { before: h[1], images: [] }; figs.push(fig); continue;
+    }
+    if (notes && line) { notes.push(line); continue; }
+    if (!fig || !line) continue;
+    const kv = line.match(/^(layout|caption|image|alt|label|credit):\s*(.*)$/);
+    if (!kv) fail(`${where}: under "${fig.before}", a line must start with layout:, caption:, image:, alt:, label: or credit:`);
+    const [, k, v] = kv;
+    if (k === 'image') {
+      if (!fs.existsSync(path.join(PUB, v))) fail(`${where}: image not found: public${v}`);
+      img = { src: v }; fig.images.push(img);
+    } else if (k === 'layout' || k === 'caption') fig[k] = v;
+    else if (!img) fail(`${where}: "${k}:" must follow an image: line`);
+    else img[k] = v;
+  }
+  for (const f of figs) {
+    if (!f.images.length) fail(`${where}: "${f.before}" has no image`);
+    if (!['right', 'pair', 'wide'].includes(f.layout || '')) fail(`${where}: "${f.before}" needs layout: right, pair or wide`);
+    for (const i of f.images) if (!i.alt) fail(`${where}: ${i.src} has no alt:`);
+  }
+  return { figs, notes: notes ? notes.join(' ') : '' };
+}
+function figureHtml(f) {
+  const item = i => {
+    const svg = i.src.endsWith('.svg');
+    const img = `<a href="${esc(i.src)}"><img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy"${svg ? ' class="map"' : ''}></a>`;
+    const text = [i.label && inline(i.label), i.credit && `<span class="credit">${inline(i.credit)}</span>`].filter(Boolean).join(' ');
+    return f.images.length > 1 ? `<figure>${img}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>` : { img, text };
+  };
+  if (f.images.length > 1)
+    return `<figure class="fig fig-${f.layout}"><div class="fig-row">${f.images.map(item).join('')}</div>` +
+      (f.caption ? `<figcaption>${inline(f.caption)}</figcaption>` : '') + '</figure>';
+  const { img, text } = item(f.images[0]);
+  const cap = [f.caption && inline(f.caption), text].filter(Boolean).join(' ');
+  return `<figure class="fig fig-${f.layout}">${img}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+}
+function picturesHtml(fg) {
+  const items = fg.figs.flatMap(f => f.images).filter(i => i.credit)
+    .map(i => `<li>${inline(i.label || i.alt)} ${inline(i.credit)}</li>`);
+  return (items.length ? `<ul>\n${items.join('\n')}\n</ul>\n` : '') + (fg.notes ? `<p>${inline(fg.notes)}</p>` : '');
+}
 // script.md: paragraphs; "### Comparing notes" opens the aside, closed at <!-- comparing-notes:end -->;
 // "### Reflection" opens the reflection section, closed at the end. The spoken closing line
 // (between <!-- closing-line:start --> and <!-- closing-line:end -->) is left out: the template
 // carries the written line.
-function scriptHtml(md, id) {
+function scriptHtml(md, id, figs = []) {
+  const placed = new Set();
   const src = md.replace(/\r\n/g, '\n').replace(/<!-- closing-line:start -->[\s\S]*?<!-- closing-line:end -->/, '');
   const out = [];
   let open = null;
@@ -242,9 +295,11 @@ function scriptHtml(md, id) {
       continue;
     }
     if (/^#/.test(chunk)) fail(`episodes/${id}/script.md: only "### " headings are allowed`);
+    for (const f of figs) if (chunk.startsWith(f.before)) { out.push(figureHtml(f)); placed.add(f); }
     out.push(`<p>${inline(chunk.split('\n').map(l => l.trim()).join(' '))}</p>`);
   }
   close();
+  for (const f of figs) if (!placed.has(f)) fail(`content/episodes/${id}/figures.md: no paragraph of script.md starts with "${f.before}"`);
   return out.join('\n');
 }
 // sources.md: "### " headings, "- " lists, paragraphs.
@@ -280,6 +335,7 @@ function buildEpisodes() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s.PUBLISH_DATE_ISO)) fail(`content/episodes/${id}/page.md: PUBLISH_DATE_ISO must look like 2026-12-08`);
     if (!/^Reviewed by the author, .+\. Not reviewed by an outside scholar\.$/.test(s.REVIEW_STATUS))
       fail(`content/episodes/${id}/page.md: REVIEW_STATUS must be the status line from SIGNOFF.md`);
+    const fg = fs.existsSync(ep.at('figures.md')) ? figuresOf(ep.at('figures.md'), id) : { figs: [], notes: '' };
     const lines = t => t.split('\n').map(l => inline(l.trim())).filter(Boolean).join('<br>\n');
     const vals = {
       TITLE: esc(s.TITLE), CENTRAL_QUESTION: inline(s.CENTRAL_QUESTION), SEASON_EPISODE: inline(s.SEASON_EPISODE),
@@ -287,11 +343,15 @@ function buildEpisodes() {
       AUDIO_URL: esc(s.AUDIO_URL), PASSAGE_ARABIC: lines(s.PASSAGE_ARABIC), ARABIC_SOURCE_LINK: inline(s.ARABIC_SOURCE_LINK),
       PASSAGE_TRANSLATION: lines(s.PASSAGE_TRANSLATION), TRANSLATION_LINK: inline(s.TRANSLATION_LINK),
       THEMES_NOTE: inline(s.THEMES_NOTE), REVIEW_STATUS: inline(s.REVIEW_STATUS),
-      SCRIPT_HTML: scriptHtml(fs.readFileSync(ep.at('script.md'), 'utf8'), id),
+      SCRIPT_HTML: scriptHtml(fs.readFileSync(ep.at('script.md'), 'utf8'), id, fg.figs),
       SOURCES_HTML: sourcesHtml(fs.readFileSync(ep.at('sources.md'), 'utf8')),
     };
     let html = tpl.replace(/<head>/, '<head>').replace('{{TITLE}} · Between', `${vals.TITLE} · Between`)
       .replace('content="{{CENTRAL_QUESTION}}"', `content="${esc(s.CENTRAL_QUESTION)}"`);
+    // Optional section (15 Dec 2026): the Pictures and maps list from figures.md, dropped when there is none.
+    // The video in page.md shows on the Episodes page card only, not on the essay page (Andika, 15 Dec 2026).
+    if (fg.figs.length) vals.PICTURES_HTML = picturesHtml(fg);
+    else html = html.replace(/\n<section class="pictures"[\s\S]*?<\/section>\n/, '\n');
     // Optional paragraphs: kept only when their slot has text.
     const cor = fs.existsSync(ep.at('CORRECTION.md')) ? slotsOf(ep.at('CORRECTION.md')) : {};
     const optional = { CORRECTION_NOTICE: cor.CORRECTION_NOTICE, REVISION_NOTE: s.REVISION_NOTE, CORRECTION_STATUS: cor.CORRECTION_STATUS };
