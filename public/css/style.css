@@ -114,3 +114,8 @@ blockquote footer{border:0;padding:0;margin-top:.5rem;font-size:.9rem;color:var(
 article h2,article h3,.comparing,.reflection,.passage{clear:both}
 .pictures ul{padding-left:1.1rem;font-size:.95rem}
 .pictures p{font-size:.95rem;color:var(--muted)}
+/* Essay listen bar (15 Dec 2026): stays at the top of the screen while the reader scrolls */
+.listen-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.75rem;background:var(--bg);border-bottom:1px solid var(--rule);padding:.5rem 0;margin:1.5rem 0}
+.listen-bar h2{margin:0;font-size:1rem}
+.listen-bar audio{flex:1 1 auto;min-width:0;height:2.5rem}
+.listen-bar .download{font-size:.85rem;white-space:nowrap}

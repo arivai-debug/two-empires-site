@@ -348,13 +348,8 @@ function buildEpisodes() {
     };
     let html = tpl.replace(/<head>/, '<head>').replace('{{TITLE}} · Between', `${vals.TITLE} · Between`)
       .replace('content="{{CENTRAL_QUESTION}}"', `content="${esc(s.CENTRAL_QUESTION)}"`);
-    // Optional sections (15 Dec 2026): the video from page.md's VIDEO, and the Pictures and maps list
-    // from figures.md. Each is dropped with its section when there is nothing to show.
-    if (s.VIDEO) {
-      const v = ytEmbed(s.VIDEO, `content/episodes/${id}/page.md VIDEO`);
-      if (!v || !s.VIDEO_NOTE) fail(`content/episodes/${id}/page.md: VIDEO needs one YouTube line and a VIDEO_NOTE`);
-      vals.VIDEO_HTML = v.replace(/^<p class="listen">[\s\S]*?<\/p>\n/, '') + `\n<p class="attribution">${inline(s.VIDEO_NOTE)}</p>` + YT_SCRIPT;
-    } else html = html.replace(/\n<section class="watch"[\s\S]*?<\/section>\n/, '\n');
+    // Optional section (15 Dec 2026): the Pictures and maps list from figures.md, dropped when there is none.
+    // The video in page.md shows on the Episodes page card only, not on the essay page (Andika, 15 Dec 2026).
     if (fg.figs.length) vals.PICTURES_HTML = picturesHtml(fg);
     else html = html.replace(/\n<section class="pictures"[\s\S]*?<\/section>\n/, '\n');
     // Optional paragraphs: kept only when their slot has text.

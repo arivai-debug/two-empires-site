@@ -39,15 +39,11 @@ and writes /episodes/<piece id>/. See content/episodes/README.md.
 
 <p class="question"><span class="label">The question</span> {{CENTRAL_QUESTION}}</p>
 
-<section class="watch" aria-labelledby="watch">
-<h2 id="watch">Watch</h2>
-{{VIDEO_HTML}}
-</section>
-
-<section class="listen" aria-labelledby="listen">
+<!-- The listen bar stays at the top of the screen while the reader scrolls (15 Dec 2026). -->
+<section class="listen listen-bar" aria-labelledby="listen">
 <h2 id="listen">Listen</h2>
 <audio controls preload="none" src="{{AUDIO_URL}}"></audio>
-<p class="attribution"><a href="{{AUDIO_URL}}">Download the episode</a></p>
+<a class="download" href="{{AUDIO_URL}}">Download</a>
 </section>
 
 <section aria-labelledby="passage">
