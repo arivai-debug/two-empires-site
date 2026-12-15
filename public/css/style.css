@@ -118,3 +118,5 @@ article h2,article h3,.comparing,.reflection,.passage{clear:both}
 .listen-bar h2{margin:0;font-size:1rem}
 .listen-bar audio{flex:1 1 auto;min-width:0;height:2.5rem}
 .listen-bar .download{font-size:.85rem;white-space:nowrap}
+/* About page picture (15 Dec 2026): full width of the reading column, no caption, no border; decorative, so alt is empty */
+.about-picture{display:block;width:100%;height:auto;margin:1.5rem 0;border:0}
