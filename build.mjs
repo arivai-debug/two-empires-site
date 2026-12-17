@@ -340,8 +340,9 @@ function buildEpisodes() {
       'PASSAGE_TRANSLATION', 'TRANSLATION_LINK', 'THEMES_NOTE', 'AUDIO_URL', 'PUBLISH_DATE', 'PUBLISH_DATE_ISO', 'REVIEW_STATUS'];
     for (const k of need) if (!s[k] || /^\(to be filled/i.test(s[k])) fail(`content/episodes/${id}/page.md: ${k} is empty`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s.PUBLISH_DATE_ISO)) fail(`content/episodes/${id}/page.md: PUBLISH_DATE_ISO must look like 2026-12-08`);
-    if (!/^Reviewed by the author, .+\. Not reviewed by an outside scholar\.$/.test(s.REVIEW_STATUS))
-      fail(`content/episodes/${id}/page.md: REVIEW_STATUS must be the status line from SIGNOFF.md`);
+    // Status line (17 Dec 2026): one sentence, "Reviewed by the author, [date]." Nothing follows the date.
+    if (!/^Reviewed by the author, \d{1,2} [A-Z][a-z]+ \d{4}\.$/.test(s.REVIEW_STATUS))
+      fail(`content/episodes/${id}/page.md: REVIEW_STATUS must read "Reviewed by the author, [date]." and nothing more`);
     const fg = fs.existsSync(ep.at('figures.md')) ? figuresOf(ep.at('figures.md'), id) : { figs: [], notes: '' };
     const lines = t => t.split('\n').map(l => inline(l.trim())).filter(Boolean).join('<br>\n');
     const vals = {
@@ -350,6 +351,8 @@ function buildEpisodes() {
       AUDIO_URL: esc(s.AUDIO_URL), PASSAGE_ARABIC: lines(s.PASSAGE_ARABIC), ARABIC_SOURCE_LINK: inline(s.ARABIC_SOURCE_LINK),
       PASSAGE_TRANSLATION: lines(s.PASSAGE_TRANSLATION), TRANSLATION_LINK: inline(s.TRANSLATION_LINK),
       THEMES_NOTE: inline(s.THEMES_NOTE), REVIEW_STATUS: inline(s.REVIEW_STATUS),
+      // Optional (17 Dec 2026): "## CONTEXT" in page.md, a few sentences shown above the question here and on the Episodes page card.
+      CONTEXT_HTML: s.CONTEXT ? `<p class="context"><span class="label">The context</span> ${inline(s.CONTEXT)}</p>` : '',
       SCRIPT_HTML: scriptHtml(fs.readFileSync(ep.at('script.md'), 'utf8'), id, fg.figs),
       SOURCES_HTML: sourcesHtml(fs.readFileSync(ep.at('sources.md'), 'utf8')),
     };
@@ -420,7 +423,7 @@ function buildEpisodeList(eps) {
       return `<li class="episode-card">
 <p class="meta">${inline(s.SEASON_EPISODE)} · ${inline(s.VERSES)} · <time datetime="${s.PUBLISH_DATE_ISO}">${esc(s.PUBLISH_DATE)}</time></p>
 <h3><a href="${url}">${esc(s.TITLE)}</a></h3>
-<p class="question"><span class="label">The question</span> ${inline(s.CENTRAL_QUESTION)}</p>${video(ep)}
+${s.CONTEXT ? `<p class="context"><span class="label">The context</span> ${inline(s.CONTEXT)}</p>\n` : ''}<p class="question"><span class="label">The question</span> ${inline(s.CENTRAL_QUESTION)}</p>${video(ep)}
 <p class="status">${inline(s.REVIEW_STATUS)}</p>
 <p class="more"><a href="${url}" aria-label="Read ${esc(s.TITLE)}">Read the essay</a></p>
 </li>`;
