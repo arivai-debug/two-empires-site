@@ -62,3 +62,11 @@ Which of the men named in the reports the accusers meant; whether they meant one
 ## REVIEW_STATUS
 
 Reviewed by the author, 15 December 2026. Not reviewed by an outside scholar.
+
+## VIDEO
+
+![Watch the episode, about fifteen minutes.](https://youtu.be/LoieudY0qe8 "/img/s1e02-video-poster.jpg")
+
+## VIDEO_NOTE
+
+Voice and presenter are synthetic, designed for Musafir. Recitation by Mishary Rashid Alafasy, via alquran.cloud.
