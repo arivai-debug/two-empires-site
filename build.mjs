@@ -422,7 +422,7 @@ function buildEpisodeList(eps) {
 <h3><a href="${url}">${esc(s.TITLE)}</a></h3>
 <p class="question"><span class="label">The question</span> ${inline(s.CENTRAL_QUESTION)}</p>${video(ep)}
 <p class="status">${inline(s.REVIEW_STATUS)}</p>
-<p class="more"><a href="${url}" aria-label="Read ${esc(s.TITLE)}">Read the essay</a> · <a href="${url}#listen" aria-label="Listen to ${esc(s.TITLE)}">Listen</a></p>
+<p class="more"><a href="${url}" aria-label="Read ${esc(s.TITLE)}">Read the essay</a></p>
 </li>`;
     }).join('\n');
     return `<section aria-labelledby="season-${n}">
