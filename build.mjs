@@ -407,14 +407,24 @@ function buildEpisodeList(eps) {
   }
   // Optional video: "## VIDEO" in page.md holds one YouTube line (as on the homepage), and "## VIDEO_NOTE"
   // the disclosure line shown under the player. A video without its note stops the build.
+  // Optional short: "## SHORT" and "## SHORT_NOTE", the same two lines for a short video on the episode's
+  // passage. It is shown on the card above the full episode video.
   let anyVideo = false;
+  const short = ep => {
+    if (!ep.slots.SHORT) return '';
+    const v = ytEmbed(ep.slots.SHORT, `content/episodes/${ep.id}/page.md SHORT`);
+    if (!v) fail(`content/episodes/${ep.id}/page.md: SHORT must be one line like ![caption](https://youtu.be/ID "/img/poster.jpg")`);
+    if (!ep.slots.SHORT_NOTE) fail(`content/episodes/${ep.id}/page.md: SHORT needs a SHORT_NOTE (the synthetic voice and presenter line)`);
+    anyVideo = true;
+    return `\n${v}\n<p class="video-note">${inline(ep.slots.SHORT_NOTE)}</p>`;
+  };
   const video = ep => {
-    if (!ep.slots.VIDEO) return '';
+    if (!ep.slots.VIDEO) return short(ep);
     const v = ytEmbed(ep.slots.VIDEO, `content/episodes/${ep.id}/page.md VIDEO`);
     if (!v) fail(`content/episodes/${ep.id}/page.md: VIDEO must be one line like ![caption](https://youtu.be/ID "/img/poster.jpg")`);
     if (!ep.slots.VIDEO_NOTE) fail(`content/episodes/${ep.id}/page.md: VIDEO needs a VIDEO_NOTE (the synthetic voice and presenter line)`);
     anyVideo = true;
-    return `\n${v}\n<p class="video-note">${inline(ep.slots.VIDEO_NOTE)}</p>`;
+    return `${short(ep)}\n${v}\n<p class="video-note">${inline(ep.slots.VIDEO_NOTE)}</p>`;
   };
   const html = [...bySeason.keys()].sort((a, b) => b - a).map(n => {
     const season = SEASONS[n];

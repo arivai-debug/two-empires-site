@@ -67,6 +67,14 @@ Which of the men named in the reports the accusers meant; whether they meant one
 
 Reviewed by the author, 15 December 2026.
 
+## SHORT
+
+![Watch the short, about six minutes.](https://youtu.be/W9mbKcg3Wg0 "/img/s1e02-short-poster.jpg")
+
+## SHORT_NOTE
+
+Voice and presenter are synthetic, designed for Musafir. Recitation by Mishary Rashid Alafasy, via alquran.cloud.
+
 ## VIDEO
 
 ![Watch the episode, about fifteen minutes.](https://youtu.be/LoieudY0qe8 "/img/s1e02-video-poster.jpg")
