@@ -59,7 +59,9 @@ From `essays/<piece id>/handover/` in the author's local folder (the same path a
    into it, word for word. Copy `related-passages.md` and `CORRECTION.md` too if they exist. Never copy `SIGNOFF.md`, `README.md`
    or `record.csv`: they are working files and this repository is public.
 2. In the copied `page.md`, fill `PUBLISH_DATE` and `PUBLISH_DATE_ISO`, and add a `## REVIEW_STATUS`
-   heading with the status line from `SIGNOFF.md`, word for word. Copy the audio to `public/audio/<piece id>.mp3`.
+   heading with the status line, which is one sentence: "Reviewed by the author, [date]." with the sign-off
+   date from `SIGNOFF.md` (since 17 Dec 2026 nothing follows the date). An optional `## CONTEXT` heading
+   holds a few sentences shown above the question, on the essay page and on the Episodes page card. Copy the audio to `public/audio/<piece id>.mp3`.
    `build.mjs` builds the page: the script's "Comparing notes" and "Reflection" sections are wrapped,
    the spoken closing line is left out (the template carries the written line), the revision note,
    correction paragraphs and the season pager appear only when they have content. The build fails,

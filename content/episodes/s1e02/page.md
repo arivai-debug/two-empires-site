@@ -14,6 +14,10 @@ Season 1, Episode 2
 
 Surah an-Nahl 16:103
 
+## CONTEXT
+
+A verse of Surah an-Nahl answers an accusation: that a human being was teaching the Prophet Muhammad ﷺ what he recited. Some reports call the man a Christian, or a man who read the books. The verse says only that he spoke a foreign tongue. It does not name him.
+
 ## CENTRAL_QUESTION
 
 Who was the foreigner they were pointing to? And what can these accounts tell us about the foreigners who were living in Mecca at the time?
@@ -61,7 +65,7 @@ Which of the men named in the reports the accusers meant; whether they meant one
 
 ## REVIEW_STATUS
 
-Reviewed by the author, 15 December 2026. Not reviewed by an outside scholar.
+Reviewed by the author, 15 December 2026.
 
 ## VIDEO
 

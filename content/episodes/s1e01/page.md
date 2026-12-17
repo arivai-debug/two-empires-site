@@ -14,6 +14,10 @@ Season 1, Episode 1
 
 Surah ar-Rum 30:1-7
 
+## CONTEXT
+
+Surah ar-Rum opens with news of a war: the Romans have been defeated in a nearby land.
+
 ## CENTRAL_QUESTION
 
 Why did a war between two faraway empires matter so much to the first Muslims in Mecca?
@@ -76,7 +80,7 @@ Revised 8 December 2026. The essay was edited, the hadith grades moved from the 
 
 ## REVIEW_STATUS
 
-Reviewed by the author, 8 December 2026. Not reviewed by an outside scholar.
+Reviewed by the author, 8 December 2026.
 
 ## VIDEO
 
